@@ -31,4 +31,4 @@ Abaixo estão as funcionalidades principais do MVP (Minimum Viable Product), esc
 
 * **US01 - Acessar a Página Inicial:** Como um Visitante, quero acessar a página inicial da Flora Urbana para conhecer a loja, suas categorias e produtos.
 * **US02 - Cadastro:** Como Visitante, preciso cadastrar meus dados para eventualmente realizar uma compra.
-* **US03 - Carrinho/Compra:** Como Usuário,
+* **US03 - Carrinho/Compra:** Como Usuário, após escolher os itens, quero inseri-los no carrinho e realizar a compra dos mesmos.
