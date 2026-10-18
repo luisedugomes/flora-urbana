@@ -29,4 +29,4 @@ Abaixo estão as funcionalidades principais do MVP (Minimum Viable Product), esc
 
 ### 🏠 Épico 1: Navegação e Catálogo de Produtos
 
-* **US01 - Acessar a Página Inicial:** Como um Visitante, quero acessar a página inicial da Flora Urbana para conhecer a loja, suas categorias e produtos e
+* **US01 - Acessar a Página Inicial:** Como um Visitante, quero acessar a página inicial da Flora Urbana para conhecer a loja, suas categorias e produtos.
