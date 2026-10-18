@@ -27,7 +27,8 @@ A aplicação possui caráter **didático e acadêmico**, tendo como finalidade 
 
 Abaixo estão as funcionalidades principais do MVP (Minimum Viable Product), escritas sob a perspectiva do usuário final.
 
-### 🏠 Épico 1: Navegação e Catálogo de Produtos
+### 🏠 Épico 1: Navegação, Cadastro e Catálogo de Produtos.
 
 * **US01 - Acessar a Página Inicial:** Como um Visitante, quero acessar a página inicial da Flora Urbana para conhecer a loja, suas categorias e produtos.
-* **USO2 - Método de compra:** Como um Visitante, quero comprar um produto selecionado e desejo recebe-lo em casa.
+* **US02 - Cadastro:** Como Visitante, preciso cadastrar meus dados para eventualmente realizar uma compra.
+* **US03 - Carrinho/Compra:** Como Usuário,
