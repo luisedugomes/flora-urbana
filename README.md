@@ -6,7 +6,7 @@ A **Flora Urbana** é uma aplicação web de e-commerce desenvolvida para uma lo
 
 ## Aplicação
 
-O frontend usa Bootstrap 5.3, CSS com os tokens Botanical Living e JavaScript sem etapa de compilação. As telas implementadas incluem página inicial, catálogo com busca e filtros, detalhes do produto, sacola, checkout, conta e perfil com pedidos. O carrinho, favoritos e pedidos ficam salvos no `localStorage`; o checkout também consulta o ViaCEP quando um CEP válido é informado.
+O frontend usa Bootstrap 5.3, tokens Botanical Living em uma folha compartilhada e um arquivo CSS específico para cada página. O JavaScript cuida dos dados e das interações. O carrinho, favoritos e pedidos ficam salvos no `localStorage`; o checkout também consulta o ViaCEP quando um CEP válido é informado.
 
 ### Executar localmente
 
@@ -22,7 +22,16 @@ Abra `http://localhost:4173` no navegador. O Bootstrap é servido da instalaçã
 
 ```text
 flora-urbana/
-├── css/style.css
+├── css/
+│   ├── style.css
+│   └── pages/
+│       ├── home.css
+│       ├── catalog.css
+│       ├── product.css
+│       ├── cart.css
+│       ├── checkout.css
+│       ├── account.css
+│       └── profile.css
 ├── js/data.js
 ├── js/main.js
 ├── img/
