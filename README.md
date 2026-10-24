@@ -4,6 +4,39 @@
 
 A **Flora Urbana** é uma aplicação web de e-commerce desenvolvida para uma loja virtual especializada na comercialização de plantas, vasos e produtos relacionados à jardinagem.
 
+## Aplicação
+
+O frontend usa Bootstrap 5.3, CSS com os tokens Botanical Living e JavaScript sem etapa de compilação. As telas implementadas incluem página inicial, catálogo com busca e filtros, detalhes do produto, sacola, checkout, conta e perfil com pedidos. O carrinho, favoritos e pedidos ficam salvos no `localStorage`; o checkout também consulta o ViaCEP quando um CEP válido é informado.
+
+### Executar localmente
+
+Com Python instalado, execute na raiz do projeto:
+
+```bash
+python -m http.server 4173
+```
+
+Abra `http://localhost:4173` no navegador. O Bootstrap é servido da instalação local em `node_modules`; as fontes vêm do Google Fonts e as fotografias do projeto Stitch estão em `img/`.
+
+### Estrutura da aplicação
+
+```text
+flora-urbana/
+├── css/style.css
+├── js/data.js
+├── js/main.js
+├── img/
+│   ├── banners/
+│   └── products/
+├── index.html
+├── produtos.html
+├── produto.html
+├── carrinho.html
+├── checkout.html
+├── conta.html
+└── perfil.html
+```
+
 O projeto tem como objetivo proporcionar uma experiência de compra simples, intuitiva e responsiva, permitindo que os usuários naveguem pelo catálogo de produtos, consultem informações, adicionem itens ao carrinho e realizem o preenchimento de dados necessários para a compra.
 
 O frontend da aplicação foi desenvolvido utilizando **HTML, CSS e JavaScript**, com o apoio de um **Framework CSS** para criação de layouts responsivos e componentes visuais. O backend é simulado por meio de uma **API Fake utilizando JSON Server**, responsável pelo armazenamento e disponibilização dos dados dos produtos e demais informações utilizadas pela aplicação.
@@ -55,8 +88,7 @@ A aplicação poderá ser disponibilizada utilizando **GitHub Pages** ou outra p
 * **HTML5** — Estruturação das páginas da aplicação.
 * **CSS3** — Estilização e personalização dos componentes.
 * **JavaScript** — Lógica da aplicação, manipulação do DOM e interatividade.
-* **Framework: Bootstrap v.5.3.3** — Utilizado para criação de componentes e layouts responsivos.
-* **jQuery** — Manipulação do DOM, eventos e interações da interface.
+* **Framework: Bootstrap v.5.3.8** — Utilizado para criação de componentes e layouts responsivos.
 
 ### Backend / API
 

@@ -6,7 +6,7 @@ Neste projeto, utilizamos um framework UI como base e aplicamos customizações 
 
 ### 1. Framework Base
 
-* **Framework escolhido:** Bootstrap v5.3.3.
+* **Framework escolhido:** Bootstrap v5.3.8.
 * **Motivação:** O Bootstrap, além de ser o framework mais usado do mercado, também utiliza um sistema de responsividade focado em "Mobile First", além de possuir sua própria maneira de trabalhar com grids e ter componentes de design prontos, acelerando o tempo de produção.
 
 ---
@@ -15,17 +15,17 @@ Neste projeto, utilizamos um framework UI como base e aplicamos customizações 
 
 A paleta de cores da Flora Urbana foi inspirada na natureza, principalmente em tons de verde, bege e branco. O objetivo é transmitir sensações de frescor, tranquilidade, cuidado e proximidade com as plantas.
 
-* **Cor Primária (Verde Natureza):** `#2E7D32` *(Green darken-2)*
+* **Cor Primária (Verde profundo):** `#1A3826`.
 
   * **Uso:** Botões principais, links de destaque, elementos de navegação selecionados e ações relacionadas à compra.
   * **Objetivo:** Representar a natureza e reforçar a identidade da marca.
 
-* **Cor Secundária (Verde Folha):** `#558B2F` *(Light Green darken-3)*
+* **Cor Secundária (Verde folha):** `#45664E`.
 
   * **Uso:** Ícones, detalhes visuais, categorias, elementos secundários e estados de interação.
   * **Objetivo:** Complementar a cor primária e reforçar a temática natural.
 
-* **Cor de Fundo (Creme):** `#FAF8F3`
+* **Cor de Fundo (Menta muito clara):** `#F1FCF3`.
 
   * **Uso:** Fundo geral das páginas e áreas de conteúdo.
   * **Objetivo:** Criar uma aparência mais acolhedora e destacar os produtos sem utilizar um branco excessivamente frio.
@@ -35,26 +35,30 @@ A paleta de cores da Flora Urbana foi inspirada na natureza, principalmente em t
   * **Uso:** Cards, formulários, menus, áreas de produtos e componentes que precisam de destaque sobre o fundo.
   * **Objetivo:** Garantir contraste e facilitar a leitura.
 
-* **Cor de Texto Principal:** `#263238`
+* **Cor de Texto Principal:** `#141E18`.
 
   * **Uso:** Títulos, descrições, informações dos produtos e textos de maior importância.
   * **Objetivo:** Proporcionar boa legibilidade sem utilizar o preto absoluto.
 
-* **Cor de Texto Secundário:** `#607D8B`
+* **Cor de Texto Secundário:** `#626D64`.
 
   * **Uso:** Informações complementares, textos auxiliares, preços anteriores e descrições secundárias.
+
+* **Cor de Destaque (Terracota):** `#C86D51`.
+
+  * **Uso:** Ações secundárias, etiquetas e detalhes editoriais.
 
 * **Cor de Sucesso:** `#388E3C`
 
   * **Uso:** Confirmações de compra, mensagens de sucesso, disponibilidade de produtos e operações concluídas.
   * **Exemplo:** "Produto adicionado ao carrinho."
 
-* **Cor de Alerta:** `#F9A825`
+* **Cor de Alerta:** `#E9B44C`
 
   * **Uso:** Avisos relacionados a estoque, informações importantes e situações que exigem atenção.
   * **Exemplo:** "Últimas unidades disponíveis."
 
-* **Cor de Erro:** `#C62828`
+* **Cor de Erro:** `#BA1A1A`
 
   * **Uso:** Erros de preenchimento, falhas de validação e mensagens de operação não concluída.
   * **Exemplo:** "Informe um endereço válido."
@@ -67,43 +71,51 @@ A tipografia deve transmitir modernidade e simplicidade, mantendo boa legibilida
 
 As fontes podem ser importadas via Google Fonts para manter uma identidade visual consistente.
 
-* **Títulos (H1 a H6):** `Poppins, sans-serif`
+* **Títulos (H1 a H6):** `Playfair Display, Georgia, serif`
 
   * **Peso:** 600 ou 700
   * **Uso:** Títulos de páginas, nomes de seções e chamadas de destaque.
   * **Objetivo:** Criar uma aparência moderna e amigável.
 
-* **Textos Corridos:** `Open Sans, sans-serif`
+* **Textos Corridos:** `Plus Jakarta Sans, sans-serif`
 
   * **Peso:** 400
   * **Uso:** Descrições, textos informativos, menus e conteúdos gerais.
 
-* **Botões e Elementos de Interface:** `Open Sans, sans-serif`
+* **Botões e Elementos de Interface:** `Plus Jakarta Sans, sans-serif`
 
   * **Peso:** 600
   * **Uso:** Botões, filtros, opções de navegação e ações do usuário.
 
-* **Preços:** `Poppins, sans-serif`
+* **Preços:** `Playfair Display, Georgia, serif`
 
   * **Peso:** 600 ou 700
   * **Uso:** Exibição dos valores dos produtos e do total do carrinho.
   * **Objetivo:** Facilitar a identificação das informações financeiras durante a compra.
 
+#### Layout e superfícies
+
+* **Grid:** container Bootstrap alinhado a 12 colunas no desktop; catálogo em duas colunas no mobile.
+* **Largura máxima:** `1280px`; gutter de `24px` em telas maiores e `20px` no mobile.
+* **Espaçamento:** escala base de `8px`; seções com `72px` a `96px` no desktop e `32px` no mobile.
+* **Raios:** `8px` nos controles, `16px` nos cartões e `24px` nas superfícies editoriais.
+* **Elevação:** sombra verde difusa `0 4px 20px -2px rgba(26, 56, 38, 0.08)`.
+
 ---
 
 ### 4. Diretrizes de Uso de Componentes
 
-As customizações dos componentes do MaterializeCSS devem seguir a identidade visual da Flora Urbana e manter a experiência de compra simples e intuitiva.
+As customizações dos componentes do Bootstrap devem seguir a identidade visual Botanical Living do projeto Stitch `17351454850456636910` e manter a experiência de compra simples e intuitiva.
 
 #### Botões (`.btn`)
 
 Os botões devem apresentar claramente a ação que será executada.
 
-* **Ação principal:** utilizar a cor primária `#2E7D32`.
+* **Ação principal:** utilizar a cor primária `#1A3826`.
 
   * Exemplos: "Adicionar ao carrinho", "Comprar agora", "Finalizar pedido".
 
-* **Ação secundária:** utilizar `.btn-flat` ou uma variação visual mais discreta.
+* **Ação secundária:** utilizar `.btn-outline-primary` ou uma variação visual mais discreta.
 
   * Exemplos: "Continuar comprando", "Voltar".
 
@@ -175,7 +187,7 @@ A navegação deve utilizar a cor primária ou uma tonalidade escura de verde, g
 
 ---
 
-#### Formulários (`.input-field`)
+#### Formulários (`.form-control` e `.form-select`)
 
 Os formulários devem possuir aparência limpa e organizada.
 
