@@ -1,0 +1,254 @@
+:root {
+      --fu-primary: #032212;
+      --fu-primary-container: #1a3826;
+      --fu-secondary: #45664e;
+      --fu-secondary-container: #c4e9cb;
+      --fu-on-secondary-container: #496a52;
+      --fu-tertiary: #3d0b00;
+      --fu-tertiary-fixed: #ffdbd0;
+      --fu-on-tertiary-fixed: #3a0a00;
+      --fu-surface: #f1fcf3;
+      --fu-surface-low: #ebf7ed;
+      --fu-surface-container: #e5f1e7;
+      --fu-surface-high: #e0ebe2;
+      --fu-surface-highest: #dae5dc;
+      --fu-surface-lowest: #ffffff;
+      --fu-on-surface: #141e18;
+      --fu-on-surface-variant: #424843;
+      --fu-font-serif: 'Playfair Display', serif;
+      --fu-font-sans: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background-color: var(--fu-surface);
+      color: var(--fu-on-surface);
+      font-family: var(--fu-font-sans);
+      margin: 0;
+      padding: 0;
+    }
+
+    .font-serif-title {
+      font-family: var(--fu-font-serif);
+    }
+
+    .top-announcement {
+      background-color: var(--fu-primary-container);
+      color: #ffffff;
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-weight: 700;
+      padding: 0.35rem 1rem;
+    }
+
+    .header-nav {
+      background-color: rgba(241, 252, 243, 0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 20px -2px rgba(26, 56, 38, 0.06);
+      height: 70px;
+    }
+
+    .search-input-box {
+      background-color: #ffffff;
+      border: 1px solid transparent;
+      border-radius: 0.5rem;
+      padding-left: 2.5rem;
+      font-size: 0.875rem;
+      height: 42px;
+      box-shadow: 0 2px 8px rgba(26,56,38,0.04);
+      transition: all 0.2s ease;
+    }
+    .search-input-box:focus {
+      outline: none;
+      border-color: var(--fu-secondary);
+      box-shadow: 0 0 0 3px rgba(69, 102, 78, 0.15);
+    }
+    .search-icon {
+      position: absolute;
+      left: 0.85rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--fu-secondary);
+      pointer-events-none;
+    }
+
+    .bag-btn {
+      background-color: var(--fu-primary-container);
+      color: #ffffff;
+      border: none;
+      border-radius: 0.5rem;
+      padding: 0.45rem 0.9rem;
+      font-weight: 600;
+      font-size: 0.85rem;
+      transition: background-color 0.2s;
+    }
+    .bag-btn:hover {
+      background-color: var(--fu-secondary);
+      color: #ffffff;
+    }
+
+    .bag-badge {
+      background-color: var(--fu-tertiary-fixed);
+      color: var(--fu-on-tertiary-fixed);
+      font-size: 0.7rem;
+      font-weight: 700;
+      border-radius: 9999px;
+      padding: 0.15rem 0.45rem;
+    }
+
+    /* Cards & layout */
+    .botanical-card {
+      background-color: var(--fu-surface-lowest);
+      border-radius: 0.75rem;
+      box-shadow: 0 4px 20px -2px rgba(26, 56, 38, 0.05);
+      border: none;
+    }
+
+    .tag-badge-green {
+      background-color: rgba(196, 233, 203, 0.7);
+      color: var(--fu-on-secondary-container);
+      border-radius: 9999px;
+      padding: 0.25rem 0.75rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .status-badge-transit {
+      background-color: var(--fu-tertiary-fixed);
+      color: var(--fu-on-tertiary-fixed);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.25rem 0.6rem;
+      border-radius: 9999px;
+    }
+
+    .status-badge-delivered {
+      background-color: var(--fu-secondary-container);
+      color: var(--fu-on-secondary-container);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.25rem 0.6rem;
+      border-radius: 9999px;
+    }
+
+    .pulse-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--fu-on-tertiary-fixed);
+      margin-right: 4px;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 0.4; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.15); }
+      100% { opacity: 0.4; transform: scale(0.9); }
+    }
+
+    /* Tabs */
+    .tab-pills-container {
+      background-color: var(--fu-surface-container);
+      border-radius: 0.75rem;
+      padding: 0.35rem;
+      display: inline-flex;
+    }
+    .custom-tab-btn {
+      border: none;
+      background: transparent;
+      padding: 0.45rem 1.25rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--fu-on-surface-variant);
+      border-radius: 0.5rem;
+      transition: all 0.2s ease;
+    }
+    .custom-tab-btn.active {
+      background-color: var(--fu-surface-lowest);
+      color: var(--fu-primary);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .text-fu-primary { color: var(--fu-primary); }
+    .text-fu-secondary { color: var(--fu-secondary); }
+    .text-fu-variant { color: var(--fu-on-surface-variant); }
+    .bg-fu-low { background-color: var(--fu-surface-low); }
+
+    .btn-flora-primary {
+      background-color: var(--fu-primary-container);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.85rem;
+      border-radius: 0.5rem;
+      padding: 0.55rem 1rem;
+      border: none;
+      transition: background-color 0.2s;
+    }
+    .btn-flora-primary:hover {
+      background-color: var(--fu-secondary);
+      color: #ffffff;
+    }
+
+    .btn-flora-secondary {
+      background-color: var(--fu-surface-container);
+      color: var(--fu-primary);
+      font-weight: 600;
+      font-size: 0.82rem;
+      border-radius: 0.5rem;
+      padding: 0.45rem 0.9rem;
+      border: none;
+      transition: background-color 0.2s;
+    }
+    .btn-flora-secondary:hover {
+      background-color: var(--fu-surface-high);
+      color: var(--fu-primary);
+    }
+
+    .social-circle-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: var(--fu-surface-container);
+      color: var(--fu-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .social-circle-btn:hover {
+      background-color: var(--fu-secondary);
+      color: #ffffff;
+    }
+
+    .fav-card-img-wrap {
+      position: relative;
+      height: 220px;
+      overflow: hidden;
+      background-color: var(--fu-surface-container);
+    }
+    .fav-card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .fav-card:hover .fav-card-img-wrap img {
+      transform: scale(1.04);
+    }
+
+    .fav-btn-heart {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.9);
+      border: none;
+      color: var(--fu-tertiary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }

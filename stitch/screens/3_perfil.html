@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Flora Urbana | Curadoria Botânica</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Bootstrap 5.3.3 CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<!-- Bootstrap Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+<style>
+    :root {
+      --fu-primary: #032212;
+      --fu-primary-container: #1a3826;
+      --fu-secondary: #45664e;
+      --fu-secondary-container: #c4e9cb;
+      --fu-on-secondary-container: #496a52;
+      --fu-tertiary: #3d0b00;
+      --fu-tertiary-fixed: #ffdbd0;
+      --fu-on-tertiary-fixed: #3a0a00;
+      --fu-surface: #f1fcf3;
+      --fu-surface-low: #ebf7ed;
+      --fu-surface-container: #e5f1e7;
+      --fu-surface-high: #e0ebe2;
+      --fu-surface-highest: #dae5dc;
+      --fu-surface-lowest: #ffffff;
+      --fu-on-surface: #141e18;
+      --fu-on-surface-variant: #424843;
+      --fu-font-serif: 'Playfair Display', serif;
+      --fu-font-sans: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background-color: var(--fu-surface);
+      color: var(--fu-on-surface);
+      font-family: var(--fu-font-sans);
+      margin: 0;
+      padding: 0;
+    }
+
+    .font-serif-title {
+      font-family: var(--fu-font-serif);
+    }
+
+    .top-announcement {
+      background-color: var(--fu-primary-container);
+      color: #ffffff;
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-weight: 700;
+      padding: 0.35rem 1rem;
+    }
+
+    .header-nav {
+      background-color: rgba(241, 252, 243, 0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 20px -2px rgba(26, 56, 38, 0.06);
+      height: 70px;
+    }
+
+    .search-input-box {
+      background-color: #ffffff;
+      border: 1px solid transparent;
+      border-radius: 0.5rem;
+      padding-left: 2.5rem;
+      font-size: 0.875rem;
+      height: 42px;
+      box-shadow: 0 2px 8px rgba(26,56,38,0.04);
+      transition: all 0.2s ease;
+    }
+    .search-input-box:focus {
+      outline: none;
+      border-color: var(--fu-secondary);
+      box-shadow: 0 0 0 3px rgba(69, 102, 78, 0.15);
+    }
+    .search-icon {
+      position: absolute;
+      left: 0.85rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--fu-secondary);
+      pointer-events-none;
+    }
+
+    .bag-btn {
+      background-color: var(--fu-primary-container);
+      color: #ffffff;
+      border: none;
+      border-radius: 0.5rem;
+      padding: 0.45rem 0.9rem;
+      font-weight: 600;
+      font-size: 0.85rem;
+      transition: background-color 0.2s;
+    }
+    .bag-btn:hover {
+      background-color: var(--fu-secondary);
+      color: #ffffff;
+    }
+
+    .bag-badge {
+      background-color: var(--fu-tertiary-fixed);
+      color: var(--fu-on-tertiary-fixed);
+      font-size: 0.7rem;
+      font-weight: 700;
+      border-radius: 9999px;
+      padding: 0.15rem 0.45rem;
+    }
+
+    /* Cards & layout */
+    .botanical-card {
+      background-color: var(--fu-surface-lowest);
+      border-radius: 0.75rem;
+      box-shadow: 0 4px 20px -2px rgba(26, 56, 38, 0.05);
+      border: none;
+    }
+
+    .tag-badge-green {
+      background-color: rgba(196, 233, 203, 0.7);
+      color: var(--fu-on-secondary-container);
+      border-radius: 9999px;
+      padding: 0.25rem 0.75rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .status-badge-transit {
+      background-color: var(--fu-tertiary-fixed);
+      color: var(--fu-on-tertiary-fixed);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.25rem 0.6rem;
+      border-radius: 9999px;
+    }
+
+    .status-badge-delivered {
+      background-color: var(--fu-secondary-container);
+      color: var(--fu-on-secondary-container);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.25rem 0.6rem;
+      border-radius: 9999px;
+    }
+
+    .pulse-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--fu-on-tertiary-fixed);
+      margin-right: 4px;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 0.4; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.15); }
+      100% { opacity: 0.4; transform: scale(0.9); }
+    }
+
+    /* Tabs */
+    .tab-pills-container {
+      background-color: var(--fu-surface-container);
+      border-radius: 0.75rem;
+      padding: 0.35rem;
+      display: inline-flex;
+    }
+    .custom-tab-btn {
+      border: none;
+      background: transparent;
+      padding: 0.45rem 1.25rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--fu-on-surface-variant);
+      border-radius: 0.5rem;
+      transition: all 0.2s ease;
+    }
+    .custom-tab-btn.active {
+      background-color: var(--fu-surface-lowest);
+      color: var(--fu-primary);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .text-fu-primary { color: var(--fu-primary); }
+    .text-fu-secondary { color: var(--fu-secondary); }
+    .text-fu-variant { color: var(--fu-on-surface-variant); }
+    .bg-fu-low { background-color: var(--fu-surface-low); }
+
+    .btn-flora-primary {
+      background-color: var(--fu-primary-container);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.85rem;
+      border-radius: 0.5rem;
+      padding: 0.55rem 1rem;
+      border: none;
+      transition: background-color 0.2s;
+    }
+    .btn-flora-primary:hover {
+      background-color: var(--fu-secondary);
+      color: #ffffff;
+    }
+
+    .btn-flora-secondary {
+      background-color: var(--fu-surface-container);
+      color: var(--fu-primary);
+      font-weight: 600;
+      font-size: 0.82rem;
+      border-radius: 0.5rem;
+      padding: 0.45rem 0.9rem;
+      border: none;
+      transition: background-color 0.2s;
+    }
+    .btn-flora-secondary:hover {
+      background-color: var(--fu-surface-high);
+      color: var(--fu-primary);
+    }
+
+    .social-circle-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: var(--fu-surface-container);
+      color: var(--fu-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .social-circle-btn:hover {
+      background-color: var(--fu-secondary);
+      color: #ffffff;
+    }
+
+    .fav-card-img-wrap {
+      position: relative;
+      height: 220px;
+      overflow: hidden;
+      background-color: var(--fu-surface-container);
+    }
+    .fav-card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .fav-card:hover .fav-card-img-wrap img {
+      transform: scale(1.04);
+    }
+
+    .fav-btn-heart {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.9);
+      border: none;
+      color: var(--fu-tertiary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  </style>
+</head>
+<body>
+<!-- Top Announcement Bar -->
+<div class="top-announcement text-center d-flex align-items-center justify-content-center gap-2">
+<i class="bi bi-truck fs-6"></i>
+<span>Frete grátis para compras acima de R$ 250 • Entrega expressa com embalagem botânica segura</span>
+</div>
+<!-- Header / Navigation Bar -->
+<header class="sticky-top header-nav d-flex align-items-center">
+<div class="container d-flex align-items-center justify-content-between gap-3">
+<!-- Brand & Left Navigation (No 'Início' link, directly to catalog & highlights) -->
+<div class="d-flex align-items-center gap-4">
+<a class="d-flex align-items-center gap-2 text-decoration-none text-fu-primary" href="index.html">
+<img alt="Logo Flora Urbana" class="img-fluid" src="https://lh3.googleusercontent.com/aida/AEtjO1UiB0m5fzRkfQzhpKUc1gI9Ebaai2S63T5gyHztfcF9XjYpe43SGIU9hyfTnKYwtYEpc112px0ugIpots2x0cSyZrm_JAq_Ge7xB_iGwm3sP50fqvSMIlipoG4VoW8w4oNvJG24hQ8aFRm4l3LPAhktLjrHCLSdSndhWNaEKuHX8-hT7_k9U3BbabDArZLlUqRP0ZRAu2YiOHHeG7_Ot2b4_r1b1cFuHM9l0RsxmnfrFNs5asRXv4aXQDM" style="height: 32px; object-fit: contain;"/>
+<span class="font-serif-title fs-4 fw-semibold tracking-tight">Flora Urbana</span>
+</a>
+<nav class="d-none d-lg-flex align-items-center gap-3 ms-2">
+<a class="text-decoration-none text-fu-variant fw-medium small hover-primary" href="#">Catálogo de Plantas</a>
+<a class="text-decoration-none text-fu-variant fw-medium small hover-primary" href="#">Destaques</a>
+</nav>
+</div>
+<!-- Search Input -->
+<div class="flex-grow-1 d-none d-md-block" style="max-width: 360px;">
+<div class="position-relative">
+<i class="bi bi-search search-icon"></i>
+<input class="form-control search-input-box" placeholder="Buscar jiboia, costela-de-adão, vasos..." type="search"/>
+</div>
+</div>
+<!-- Right Profile & Bag Actions -->
+<div class="d-flex align-items-center gap-3">
+<button aria-label="Buscar" class="btn btn-link d-md-none text-fu-primary p-1" type="button">
+<i class="bi bi-search fs-5"></i>
+</button>
+<button class="btn p-0 d-flex align-items-center gap-2 border-0 text-decoration-none text-fu-primary" type="button">
+<img alt="Profile" class="rounded-circle object-fit-cover" src="https://lh3.googleusercontent.com/aida/AEtjO1WQOfaX0CpQQpXD0NhG9QkGH1LT1Y6UWJFBaGaoX_53W7UaG263CzJv1v06dz_nE6-QvR-P37zbZaQqAofLCval6v6R-0AL8BG4nYK_NQh2-CE4KyGGGxJzYgydNVutdiqXerTe2-HVH1JK-YnZBovV3gmjMnhQ51qdxibMsygy6l7KBhU9dvc7EM-nfmovIdBb2Lpn0X5Xne0ykkqDwm9qAL_E8VkrHkB5cmBts4O9VRB_1d0OXNwkM7vI" style="width: 34px; height: 34px;"/>
+<span class="d-none d-xl-inline small fw-semibold">Minha Conta</span>
+</button>
+<button aria-label="Sacola de compras" class="bag-btn d-flex align-items-center gap-2" type="button">
+<i class="bi bi-bag fs-6"></i>
+<span class="d-none d-sm-inline">Sacola</span>
+<span class="bag-badge">3</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="py-4 py-lg-5">
+<div class="container">
+<!-- Page Title & Sanctuary Tagline -->
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-end mb-4 gap-2">
+<div>
+<span class="text-uppercase small fw-bold text-fu-secondary tracking-wide d-flex align-items-center gap-1 mb-1">
+<i class="bi bi-tree"></i> SANTUÁRIO BOTÂNICO PESSOAL
+          </span>
+<h1 class="font-serif-title text-fu-primary fw-semibold m-0" style="font-size: 2.2rem;">Meu Jardim Particular &amp; Perfil</h1>
+</div>
+<div class="d-flex align-items-center gap-1 text-fu-variant small">
+<i class="bi bi-patch-check-fill text-fu-secondary"></i>
+<span>Assinante Clube Flora Viva • Entregas com neutralização de carbono</span>
+</div>
+</div>
+<!-- Main Layout: Sidebar & Content Tabs -->
+<div class="row g-4 align-items-start">
+<!-- Left Sidebar: Profile Details & Reminder -->
+<aside class="col-12 col-lg-4 d-flex flex-column gap-4">
+<!-- Clara Ribeiro Profile Card -->
+<div class="botanical-card p-4 text-center position-relative overflow-hidden">
+<div class="position-relative d-inline-block mb-3">
+<img alt="Clara Ribeiro" class="rounded-circle object-fit-cover shadow-sm" src="https://lh3.googleusercontent.com/aida/AEtjO1WQOfaX0CpQQpXD0NhG9QkGH1LT1Y6UWJFBaGaoX_53W7UaG263CzJv1v06dz_nE6-QvR-P37zbZaQqAofLCval6v6R-0AL8BG4nYK_NQh2-CE4KyGGGxJzYgydNVutdiqXerTe2-HVH1JK-YnZBovV3gmjMnhQ51qdxibMsygy6l7KBhU9dvc7EM-nfmovIdBb2Lpn0X5Xne0ykkqDwm9qAL_E8VkrHkB5cmBts4O9VRB_1d0OXNwkM7vI" style="width: 110px; height: 110px; border: 4px solid var(--fu-surface-container);"/>
+<span class="position-absolute bottom-0 end-0 bg-success text-white rounded-circle p-1 d-flex align-items-center justify-content-center shadow-sm" style="width: 24px; height: 24px;" title="Cuidadora Verificada">
+<i class="bi bi-patch-check-fill" style="font-size: 0.8rem;"></i>
+</span>
+</div>
+<h2 class="font-serif-title text-fu-primary fs-4 mb-1">Clara Ribeiro</h2>
+<p class="small text-fu-variant mb-2">clara.ribeiro@exemplo.com.br</p>
+<div class="d-inline-flex align-items-center gap-1 tag-badge-green mb-4">
+<i class="bi bi-flower1"></i>
+<span>Cuidadora Nível 2 • 5 plantas em casa</span>
+</div>
+<!-- Stats Box -->
+<div class="bg-fu-low rounded-3 p-3 mb-4 text-start">
+<div class="d-flex justify-content-between align-items-center small py-1">
+<span class="text-fu-variant">Membro desde:</span>
+<span class="fw-semibold text-fu-primary">Fevereiro 2024</span>
+</div>
+<div class="d-flex justify-content-between align-items-center small py-1">
+<span class="text-fu-variant">Ciclo de Rega:</span>
+<span class="fw-semibold text-fu-secondary">84% de pontualidade</span>
+</div>
+<div class="d-flex justify-content-between align-items-center small py-1">
+<span class="text-fu-variant">Espécies Ativas:</span>
+<span class="fw-semibold text-fu-primary">5 saudáveis</span>
+</div>
+</div>
+<!-- Profile Actions -->
+<div class="d-flex flex-column gap-2">
+<button class="btn btn-flora-primary d-flex align-items-center justify-content-center gap-2" data-bs-target="#editProfileModal" data-bs-toggle="modal">
+<i class="bi bi-sliders"></i>
+                Editar Dados &amp; Preferências
+              </button>
+<button class="btn btn-link text-fu-variant text-decoration-none small d-flex align-items-center justify-content-center gap-1" data-bs-target="#logoutModal" data-bs-toggle="modal">
+<i class="bi bi-box-arrow-right"></i>
+                Sair da Conta
+              </button>
+</div>
+</div>
+<!-- Garden Reminder Card -->
+<div class="bg-fu-low rounded-3 p-4 shadow-sm">
+<h3 class="font-serif-title fs-5 text-fu-primary d-flex align-items-center gap-2 mb-2">
+<i class="bi bi-droplet-fill text-fu-secondary"></i>
+              Lembrete do Jardim
+            </h3>
+<p class="small text-fu-variant mb-3">
+              Hoje é dia de checar a umidade do substrato da sua Zamioculca Negra.
+            </p>
+<div class="d-flex justify-content-between align-items-center small fw-semibold text-fu-secondary">
+<span>Próxima rega estimada</span>
+<span>Amanhã pela manhã</span>
+</div>
+</div>
+</aside>
+<!-- Right Content Section: Orders & Favorites Tabs -->
+<section class="col-12 col-lg-8 d-flex flex-column gap-3">
+<!-- Custom Tab Header -->
+<div class="tab-pills-container">
+<button class="custom-tab-btn active d-inline-flex align-items-center gap-2" id="tab-orders-trigger" onclick="setBotanicalTab('orders')">
+<i class="bi bi-truck"></i>
+<span>Histórico de Pedidos</span>
+<span class="badge rounded-pill" style="background-color: #c8ebd1; color: #022111;">2</span>
+</button>
+<button class="custom-tab-btn d-inline-flex align-items-center gap-2" id="tab-favs-trigger" onclick="setBotanicalTab('favorites')">
+<i class="bi bi-heart"></i>
+<span>Favoritos (4)</span>
+</button>
+</div>
+<!-- Orders Pane Content -->
+<div class="d-flex flex-column gap-3" id="pane-orders">
+<!-- Order 1: Em Transporte Térmico -->
+<article class="botanical-card p-4 d-flex flex-column gap-3">
+<div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center pb-2 gap-2">
+<div class="d-flex align-items-center gap-2 flex-wrap">
+<span class="fw-bold text-fu-primary fs-6">Pedido #FU-84920</span>
+<span class="status-badge-transit d-inline-flex align-items-center">
+<span class="pulse-dot"></span>
+                    Em Transporte Térmico
+                  </span>
+</div>
+<span class="small text-fu-variant">Comprado em 24 Out 2024</span>
+</div>
+<!-- Product Details -->
+<div class="d-flex flex-column flex-sm-row align-items-center align-items-sm-start gap-3 bg-fu-low p-3 rounded-3">
+<img alt="Figueira-Lira em Vaso Terracota" class="rounded-2 object-fit-cover flex-shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4Uxx8ZEiCAx2H9OiMYmUMDdyqWhtADs44ess1qRr9e0dmPmnec7VaRA2EJqRhneII0pLzSadriZIVZJTPI1l98t9RLVyocEny9U3qdarFtqrr6TZn84JF-H95SaED3IhgtQrX_TqX2NXPCqKnI3D9GZ0FrXJFhYJThQdFxH5h_xTE7RfPFKmtC-5eNWE6s8xosKX9uQrT-c17Z2kfKgqdW9XtJ9c2vfWQ4pJlxudBz7mjICgHT65PtQ" style="width: 90px; height: 90px;"/>
+<div class="text-center text-sm-start flex-grow-1">
+<div class="fst-italic small text-fu-secondary fw-semibold">Ficus lyrata</div>
+<h4 class="font-serif-title fs-5 text-fu-primary mb-1">Figueira-Lira em Vaso Terracota</h4>
+<p class="small text-fu-variant mb-2">Acompanha prato cerâmico artesanal e drenagem mineral orgânica.</p>
+<div class="d-flex align-items-center justify-content-center justify-content-sm-start gap-3">
+<span class="fw-bold text-fu-primary">R$ 89,90</span>
+<span class="badge rounded-pill bg-light text-secondary border small">Qtd: 1</span>
+</div>
+</div>
+</div>
+<!-- Delivery Track Status -->
+<div class="p-3 rounded-3 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2" style="background-color: var(--fu-surface-container);">
+<div class="small d-flex align-items-center gap-2 text-fu-primary">
+<i class="bi bi-thermometer-half text-fu-secondary fs-6"></i>
+<span>Previsão de entrega: <strong>Amanhã até às 17h</strong> • Embalagem com controle de umidade</span>
+</div>
+<button class="btn btn-link text-fu-secondary text-decoration-none fw-semibold p-0 small d-inline-flex align-items-center gap-1" type="button">
+                  Rastrear Pacote
+                  <i class="bi bi-arrow-right"></i>
+</button>
+</div>
+</article>
+<!-- Order 2: Entregue e Aclimatada -->
+<article class="botanical-card p-4 d-flex flex-column gap-3">
+<div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center pb-2 gap-2">
+<div class="d-flex align-items-center gap-2 flex-wrap">
+<span class="fw-bold text-fu-primary fs-6">Pedido #FU-78311</span>
+<span class="status-badge-delivered d-inline-flex align-items-center gap-1">
+<i class="bi bi-check-circle-fill"></i>
+                    Entregue e Aclimatada
+                  </span>
+</div>
+<span class="small text-fu-variant">Entregue em 15 Set 2024</span>
+</div>
+<!-- Product Details -->
+<div class="d-flex flex-column flex-sm-row align-items-center align-items-sm-start gap-3 bg-fu-low p-3 rounded-3">
+<img alt="Zamioculca Negra" class="rounded-2 object-fit-cover flex-shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQL1BLM1bfDKvnluPCbr99dFJJA2NVGB9tzyR2qzy1qzgxNfW06ogF9DPUXOx-HVPlNVHLFI7KB6Lvd4xd6CExJXCJzF7w95Nbwc4QSiolPdAwvTNBW7E7bjTQ-9lzfIDCAe6jVmnZKYyQYv2Kyr1mW9-Ylwkw33tVOVN4bUc5_8zCGEwQgIHRvGmADF7GHsKspex-DQo21qj41RXFfGRU24JyjbRWm9g3mZVZRYd2myGB7-Ek3XZy_w" style="width: 90px; height: 90px;"/>
+<div class="text-center text-sm-start flex-grow-1">
+<div class="fst-italic small text-fu-secondary fw-semibold">Zamioculcas zamiifolia 'Raven'</div>
+<h4 class="font-serif-title fs-5 text-fu-primary mb-1">Zamioculca Negra</h4>
+<p class="small text-fu-variant mb-2">Espécime com 45cm de altura, aclimatada para baixa luminosidade.</p>
+<div class="d-flex align-items-center justify-content-center justify-content-sm-start gap-3">
+<span class="fw-bold text-fu-primary">R$ 114,00</span>
+<span class="badge rounded-pill bg-light text-secondary border small">Qtd: 1</span>
+</div>
+</div>
+</div>
+<!-- Order Footer / Warranty & Guide -->
+<div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center pt-2 gap-2">
+<span class="small text-fu-variant d-flex align-items-center gap-1">
+<i class="bi bi-shield-check text-fu-secondary"></i>
+                  Garantia Botânica de 30 dias concluída com vigor total
+                </span>
+<button class="btn btn-flora-secondary" type="button">
+                  Solicitar Guia de Poda
+                </button>
+</div>
+</article>
+</div>
+<!-- Favorites Pane Content (Initially Hidden) -->
+<div class="d-none" id="pane-favorites">
+<div class="row g-3">
+<!-- Fav Item 1: Maranta Pavão -->
+<div class="col-12 col-md-6">
+<div class="botanical-card fav-card h-100 d-flex flex-column overflow-hidden">
+<div class="fav-card-img-wrap">
+<img alt="Maranta Pavão" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdlOwdiozANvkYyuIdbOQhuB4SYpZbQpFlVic5TGpKMs28bGn24WV9j_LqH02pXGuiTUxx3bteniRXumwvQeZ77qSFAFUmpFGOaPrTa1-jEBk9Nv5kfiL0WsOA60CqmShBgtZlhyytT87WsKY1MTFIDBRKVSaAVoBPTWlt69Euz8JWzTvF31enc37bn7X6bwuwKaFh8a5_oxlsqJ2TqFSRORSt_RaQizrbOYC8nsKqw3d800ab2ZHUBQ"/>
+<span class="position-absolute top-0 start-0 m-3 tag-badge-green">Pet Friendly</span>
+<button aria-label="Favorito" class="fav-btn-heart shadow-sm" type="button">
+<i class="bi bi-heart-fill"></i>
+</button>
+</div>
+<div class="p-3 d-flex flex-column flex-grow-1 justify-content-between">
+<div>
+<div class="fst-italic small text-fu-secondary">Calathea makoyana</div>
+<h4 class="font-serif-title fs-5 text-fu-primary mb-1">Maranta Pavão</h4>
+<p class="small text-fu-variant">Folhagens ornamentais que se recolhem harmoniosamente ao entardecer.</p>
+</div>
+<div class="d-flex align-items-center justify-content-between pt-2 border-top">
+<div>
+<span class="text-fu-variant" style="font-size: 0.72rem;">Valor unitário</span>
+<div class="fw-bold text-fu-primary">R$ 68,00</div>
+</div>
+<button class="btn btn-flora-primary btn-sm d-flex align-items-center gap-1" onclick="showToastFeedback('Maranta Pavão', 'R$ 68,00')">
+<i class="bi bi-chevron-double-left"></i>
+                        Mover para Sacola
+                      </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Fav Item 2: Jiboia Prateada -->
+<div class="col-12 col-md-6">
+<div class="botanical-card fav-card h-100 d-flex flex-column overflow-hidden">
+<div class="fav-card-img-wrap">
+<img alt="Jiboia Prateada" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTJpcxMHJ52woCF_3yrzYmDF9BzMfLp8ZuI5s1WLw6U8QLHuomAzh_3VvcG4HrEiCVIDA5LBTvsFU8HCGe90zTJS1G7ewgMD8J2XBN1c1fHtvir7lpblrOBKKPI5sf4Ug6FV2yRfZtrbRUA0nDDLVLyJB2-BfyfjAOiNLDtd3R9RfuY0X-Ehi1LejdKvU6ECwzJZVDjmgMNbK74gUu6IUjaTcVDCrJ8CukgOBI4xvwgnAtdSMR5qXZuw"/>
+<span class="position-absolute top-0 start-0 m-3 badge rounded-pill bg-light text-dark border">Fácil Cuidado</span>
+<button aria-label="Favorito" class="fav-btn-heart shadow-sm" type="button">
+<i class="bi bi-heart-fill"></i>
+</button>
+</div>
+<div class="p-3 d-flex flex-column flex-grow-1 justify-content-between">
+<div>
+<div class="fst-italic small text-fu-secondary">Scindapsus pictus</div>
+<h4 class="font-serif-title fs-5 text-fu-primary mb-1">Jiboia Prateada</h4>
+<p class="small text-fu-variant">Planta pendente vigorosa com manchas prateadas reluzentes e alta adaptabilidade.</p>
+</div>
+<div class="d-flex align-items-center justify-content-between pt-2 border-top">
+<div>
+<span class="text-fu-variant" style="font-size: 0.72rem;">Valor unitário</span>
+<div class="fw-bold text-fu-primary">R$ 54,00</div>
+</div>
+<button class="btn btn-flora-primary btn-sm d-flex align-items-center gap-1" onclick="showToastFeedback('Jiboia Prateada', 'R$ 54,00')">
+<i class="bi bi-chevron-double-left"></i>
+                        Mover para Sacola
+                      </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+<!-- Modal: Editar Perfil Botânico -->
+<div aria-hidden="true" aria-labelledby="editProfileModalLabel" class="modal fade" id="editProfileModal" tabindex="-1">
+<div class="modal-dialog modal-dialog-centered">
+<div class="modal-content botanical-card border-0 p-3">
+<div class="modal-header border-0 pb-0">
+<h3 class="modal-title font-serif-title fs-5 text-fu-primary" id="editProfileModalLabel">Editar Perfil Botânico</h3>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"></button>
+</div>
+<form onsubmit="event.preventDefault(); bootstrap.Modal.getInstance(document.getElementById('editProfileModal')).hide();">
+<div class="modal-body d-flex flex-column gap-3 py-3">
+<div>
+<label class="form-label small fw-semibold text-fu-primary">Nome Completo</label>
+<input class="form-control" type="text" value="Clara Ribeiro"/>
+</div>
+<div>
+<label class="form-label small fw-semibold text-fu-primary">E-mail</label>
+<input class="form-control" type="email" value="clara.ribeiro@exemplo.com.br"/>
+</div>
+<div>
+<label class="form-label small fw-semibold text-fu-primary">Ambiente Principal de Cultivo</label>
+<select class="form-select">
+<option selected="">Apartamento com luz indireta (Sol da Manhã)</option>
+<option>Casa com varanda ensolarada</option>
+<option>Espaço sombreado de alta umidade</option>
+</select>
+</div>
+</div>
+<div class="modal-footer border-0 pt-0">
+<button class="btn btn-light" data-bs-dismiss="modal" type="button">Cancelar</button>
+<button class="btn btn-flora-primary" type="submit">Salvar Alterações</button>
+</div>
+</form>
+</div>
+</div>
+</div>
+<!-- Modal: Confirmar Saída -->
+<div aria-hidden="true" aria-labelledby="logoutModalLabel" class="modal fade" id="logoutModal" tabindex="-1">
+<div class="modal-dialog modal-dialog-centered modal-sm">
+<div class="modal-content botanical-card border-0 p-4 text-center">
+<div class="rounded-circle bg-light text-fu-primary d-inline-flex align-items-center justify-content-center mx-auto mb-3" style="width: 50px; height: 50px;">
+<i class="bi bi-box-arrow-right fs-4"></i>
+</div>
+<h3 class="font-serif-title fs-5 text-fu-primary mb-2" id="logoutModalLabel">Deseja realmente desconectar?</h3>
+<p class="small text-fu-variant mb-4">
+          Você precisará de login e senha para gerenciar seus alertas de rega e histórico botânico.
+        </p>
+<div class="d-flex flex-column gap-2">
+<button class="btn btn-light" data-bs-dismiss="modal" type="button">Continuar no Jardim</button>
+<button class="btn btn-danger" data-bs-dismiss="modal" type="button">Confirmar Saída</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Toast Notification -->
+<div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1080">
+<div aria-atomic="true" aria-live="assertive" class="toast align-items-center text-white bg-dark border-0 shadow-lg" id="liveToast" role="alert">
+<div class="d-flex">
+<div class="toast-body d-flex align-items-center gap-2">
+<i class="bi bi-check-circle-fill text-success fs-5"></i>
+<span id="liveToastMessage">Item adicionado com sucesso!</span>
+</div>
+<button aria-label="Close" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" type="button"></button>
+</div>
+</div>
+</div>
+<!-- Rodapé com Layout Invertido -->
+<footer class="w-100 bg-fu-low pt-5 pb-4 mt-5">
+<div class="container">
+<!-- Top Row: Links & Brand Info -->
+<div class="row g-4 pb-4 border-bottom">
+<!-- Left Side: Nav Columns -->
+<div class="col-12 col-lg-7">
+<div class="row g-3">
+<div class="col-6 col-sm-4">
+<h4 class="font-serif-title fs-6 text-fu-primary fw-bold mb-3">Navegação</h4>
+<ul class="list-unstyled small text-fu-variant d-flex flex-column gap-2 mb-0">
+<li class="cursor-pointer">Plantas de Interior</li>
+<li class="cursor-pointer">Vasos &amp; Cachepôs</li>
+<li class="cursor-pointer">Substratos &amp; Nutrição</li>
+<li class="cursor-pointer">Coleção Raras</li>
+<li class="cursor-pointer">Kits para Iniciantes</li>
+</ul>
+</div>
+<div class="col-6 col-sm-4">
+<h4 class="font-serif-title fs-6 text-fu-primary fw-bold mb-3">Ajuda &amp; Suporte</h4>
+<ul class="list-unstyled small text-fu-variant d-flex flex-column gap-2 mb-0">
+<li class="cursor-pointer">Guia de Cuidados</li>
+<li class="cursor-pointer">Política de Entregas</li>
+<li class="cursor-pointer">Garantia Botânica 30 Dias</li>
+<li class="cursor-pointer">Trocas e Devoluções</li>
+<li class="cursor-pointer">Fale com o Botânico</li>
+</ul>
+</div>
+<div class="col-12 col-sm-4">
+<h4 class="font-serif-title fs-6 text-fu-primary fw-bold mb-3">Atendimento</h4>
+<div class="small text-fu-variant d-flex flex-column gap-1">
+<p class="mb-0">Segunda a Sexta: 09h às 19h</p>
+<p class="mb-2">Sábado: 10h às 16h</p>
+<div class="fw-bold text-fu-secondary">contato@floraurbana.com.br</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Side: Brand Statement & Socials (Inverted Layout) -->
+<div class="col-12 col-lg-5 d-flex flex-column align-items-start align-items-lg-end text-start text-lg-end gap-2">
+<div class="font-serif-title fs-3 fw-semibold text-fu-primary">Flora Urbana</div>
+<p class="small text-fu-variant" style="max-width: 440px;">
+            Reconectando lares urbanos à serenidade das florestas através de curadoria botânica consciente, espécimes saudáveis e design biofílico sustentável.
+          </p>
+<div class="d-flex align-items-center gap-2 mt-2">
+<a aria-label="Spa" class="social-circle-btn" href="#"><i class="bi bi-flower2"></i></a>
+<a aria-label="Instagram" class="social-circle-btn" href="#"><i class="bi bi-camera"></i></a>
+<a aria-label="Comunidade" class="social-circle-btn" href="#"><i class="bi bi-chat-quote"></i></a>
+</div>
+</div>
+</div>
+<!-- Bottom Row: Copyright & Legal -->
+<div class="pt-3 d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small text-fu-variant">
+<div>© 2025 Flora Urbana Comércio Botânico Ltda. CNPJ: 45.892.102/0001-44</div>
+<div class="d-flex align-items-center gap-3">
+<a class="text-decoration-none text-fu-variant" href="#">Termos de Uso</a>
+<a class="text-decoration-none text-fu-variant" href="#">Privacidade &amp; Cookies</a>
+<a class="text-decoration-none text-fu-variant" href="#">Certificação Verde</a>
+</div>
+</div>
+</div>
+</footer>
+<!-- Bootstrap 5.3.3 Bundle JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Interactive Tab & Feedback Logic -->
+<script>
+    function setBotanicalTab(tab) {
+      const ordersBtn = document.getElementById('tab-orders-trigger');
+      const favsBtn = document.getElementById('tab-favs-trigger');
+      const ordersPane = document.getElementById('pane-orders');
+      const favsPane = document.getElementById('pane-favorites');
+
+      if (tab === 'orders') {
+        ordersBtn.classList.add('active');
+        favsBtn.classList.remove('active');
+        ordersPane.classList.remove('d-none');
+        ordersPane.classList.add('d-flex');
+        favsPane.classList.add('d-none');
+      } else {
+        favsBtn.classList.add('active');
+        ordersBtn.classList.remove('active');
+        favsPane.classList.remove('d-none');
+        ordersPane.classList.add('d-none');
+        ordersPane.classList.remove('d-flex');
+      }
+    }
+
+    function showToastFeedback(title, price) {
+      const toastEl = document.getElementById('liveToast');
+      const msgEl = document.getElementById('liveToastMessage');
+      msgEl.textContent = `${title} movida para a sacola! (${price})`;
+      const toast = new bootstrap.Toast(toastEl, { delay: 3500 });
+      toast.show();
+    }
+  </script>
+</body></html>

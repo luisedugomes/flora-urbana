@@ -1,0 +1,312 @@
+:root {
+  --fu-primary: #032212;
+  --fu-primary-container: #1a3826;
+  --fu-on-primary-container: #81a28a;
+  --fu-secondary: #45664e;
+  --fu-secondary-container: #c4e9cb;
+  --fu-secondary-fixed: #c7ecce;
+  --fu-on-secondary-fixed: #01210f;
+  --fu-surface: #f1fcf3;
+  --fu-surface-container: #e5f1e7;
+  --fu-surface-container-low: #ebf7ed;
+  --fu-surface-container-highest: #dae5dc;
+  --fu-surface-container-lowest: #ffffff;
+  --fu-tertiary-fixed: #ffdbd0;
+  --fu-on-tertiary-container: #e08063;
+  --fu-on-surface: #141e18;
+  --fu-on-surface-variant: #424843;
+  --fu-border: #dae5dc;
+}
+
+body {
+  background-color: var(--fu-surface);
+  color: var(--fu-on-surface);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+}
+
+.font-serif {
+  font-family: 'Playfair Display', serif;
+}
+
+/* Header */
+.main-header {
+  background-color: rgba(241, 252, 243, 0.9);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 1px 8px rgba(26, 56, 38, 0.05);
+}
+
+.brand-title {
+  font-size: 1.45rem;
+  color: var(--fu-primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* Painel Botânico Editorial (Esquerda) */
+.botanical-editorial-card {
+  background-color: var(--fu-primary-container);
+  border-radius: 1.25rem;
+  position: relative;
+  overflow: hidden;
+  color: #ffffff;
+  padding: 2.5rem;
+  min-height: 600px;
+  box-shadow: 0 15px 30px rgba(3, 34, 18, 0.15);
+}
+
+.botanical-bg-layer {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.35;
+  mix-blend-mode: luminosity;
+}
+
+.botanical-gradient-layer {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--fu-primary) 0%, rgba(26, 56, 38, 0.8) 60%, transparent 100%);
+}
+
+.pill-badge {
+  background-color: rgba(241, 252, 243, 0.15);
+  backdrop-filter: blur(8px);
+  color: var(--fu-secondary-fixed);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  border-radius: 50rem;
+  padding: 0.35rem 0.9rem;
+}
+
+.quote-box {
+  background-color: rgba(241, 252, 243, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 1rem;
+  padding: 1.2rem;
+}
+
+.quote-icon-circle {
+  width: 48px;
+  height: 48px;
+  background-color: var(--fu-secondary-fixed);
+  color: var(--fu-on-secondary-fixed);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  flex-shrink: 0;
+}
+
+/* Card de Formulário (Direita) */
+.auth-card {
+  background-color: var(--fu-surface-container-lowest);
+  border-radius: 1.25rem;
+  box-shadow: 0 15px 35px rgba(20, 30, 24, 0.06);
+  padding: 2.25rem;
+}
+
+.auth-tab-pill-group {
+  background-color: var(--fu-surface-container-low);
+  border-radius: 50rem;
+  padding: 0.35rem;
+  display: inline-flex;
+  width: 100%;
+  max-width: 310px;
+}
+
+.auth-tab-btn {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 0.5rem 1rem;
+  border-radius: 50rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--fu-on-surface-variant);
+  transition: all 0.25s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.auth-tab-btn.active {
+  background-color: var(--fu-primary-container);
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(26, 56, 38, 0.2);
+}
+
+.safe-badge {
+  background-color: var(--fu-surface-container);
+  color: var(--fu-secondary);
+  font-size: 0.72rem;
+  font-weight: 700;
+  border-radius: 50rem;
+  padding: 0.35rem 0.8rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+/* Inputs estilizados */
+.fu-input-group {
+  position: relative;
+}
+
+.fu-input-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #727972;
+  font-size: 1.05rem;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.fu-input-field {
+  width: 100%;
+  background-color: var(--fu-surface-container-low);
+  border: 1px solid transparent;
+  border-radius: 0.6rem;
+  padding: 0.75rem 1rem 0.75rem 2.6rem;
+  font-size: 0.88rem;
+  color: var(--fu-on-surface);
+  transition: all 0.2s ease;
+}
+
+.fu-input-field:focus {
+  outline: none;
+  background-color: var(--fu-surface-container-lowest);
+  border-color: var(--fu-on-tertiary-container);
+  box-shadow: 0 0 0 3px rgba(224, 128, 99, 0.25);
+}
+
+.fu-input-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--fu-on-surface-variant);
+  padding: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fu-btn-pill-primary {
+  background-color: var(--fu-primary-container);
+  color: #ffffff;
+  border: none;
+  border-radius: 50rem;
+  padding: 0.85rem 1.5rem;
+  font-weight: 600;
+  font-size: 0.88rem;
+  width: 100%;
+  transition: all 0.25s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  box-shadow: 0 4px 12px rgba(26, 56, 38, 0.18);
+}
+
+.fu-btn-pill-primary:hover {
+  background-color: var(--fu-primary);
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(26, 56, 38, 0.24);
+}
+
+.social-btn {
+  background-color: var(--fu-surface-container-low);
+  border: 1px solid transparent;
+  border-radius: 0.6rem;
+  padding: 0.65rem 1rem;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--fu-on-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  transition: background-color 0.2s;
+}
+
+.social-btn:hover {
+  background-color: var(--fu-surface-container);
+  color: var(--fu-on-surface);
+}
+
+.feature-micro-pill {
+  background-color: var(--fu-surface-container-low);
+  border-radius: 0.6rem;
+  padding: 0.5rem 0.65rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--fu-on-surface-variant);
+}
+
+/* Seção de Diferenciais */
+.features-band {
+  background-color: var(--fu-surface-container);
+  border-radius: 1.25rem;
+  padding: 2.25rem;
+  margin-top: 3.5rem;
+}
+
+.feature-icon-wrapper {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: var(--fu-secondary-fixed);
+  color: var(--fu-on-secondary-fixed);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  flex-shrink: 0;
+}
+
+/* Medidor de senha */
+.strength-bar {
+  height: 6px;
+  background-color: var(--fu-surface-container-highest);
+  border-radius: 4px;
+  transition: background-color 0.3s ease;
+}
+
+/* Rodapé */
+.footer-inverted {
+  background-color: var(--fu-surface-container-low);
+  border-top: 1px solid var(--fu-surface-container-highest);
+  padding: 2rem 0;
+  margin-top: auto;
+}
+
+.footer-link {
+  color: var(--fu-on-surface-variant);
+  text-decoration: none;
+  font-size: 0.875rem;
+  transition: color 0.2s;
+}
+
+.footer-link:hover {
+  color: var(--fu-primary);
+}

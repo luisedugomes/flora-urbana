@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Flora Urbana — Detalhes do Produto (Bootstrap Puro)</title>
+<!-- Bootstrap 5.3.3 CSS & Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+<!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    :root {
+      --primary: #1a3826;
+      --primary-hover: #12281b;
+      --secondary: #45664e;
+      --surface-bg: #f1fcf3;
+      --surface-card: #ffffff;
+      --surface-subtle: #ebf7ed;
+      --border-color: #dae5dc;
+      --text-main: #141e18;
+      --text-muted: #536056;
+      --terracota: #c85a32;
+    }
+
+    body {
+      background-color: var(--surface-bg);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    .font-serif {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* Barra Superior */
+    .top-announcement {
+      background-color: var(--primary);
+      color: #ffffff;
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    /* Navbar */
+    .navbar-flora {
+      background-color: rgba(241, 252, 243, 0.98);
+      border-bottom: 1px solid var(--border-color);
+    }
+    .brand-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.45rem;
+      color: var(--primary);
+      text-decoration: none;
+    }
+    .nav-flora-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.9rem;
+      padding: 0.25rem 0.5rem;
+      transition: color 0.2s ease;
+    }
+    .nav-flora-link:hover, .nav-flora-link.active {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .btn-sacola-flora {
+      background-color: var(--primary);
+      color: #ffffff;
+      border-radius: 50rem;
+      padding: 0.45rem 1.15rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s ease;
+    }
+    .btn-sacola-flora:hover {
+      background-color: var(--primary-hover);
+      color: #ffffff;
+    }
+
+    /* Galeria de Fotos */
+    .product-hero-image {
+      position: relative;
+      border-radius: 1rem;
+      overflow: hidden;
+      aspect-ratio: 4/5;
+      background-color: #e3ede5;
+    }
+    .product-hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .badge-floating {
+      background: rgba(26, 56, 38, 0.88);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      border-radius: 50rem;
+      padding: 0.35rem 0.85rem;
+      backdrop-filter: blur(4px);
+    }
+    .badge-floating-white {
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--primary);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      border-radius: 50rem;
+      padding: 0.35rem 0.85rem;
+      backdrop-filter: blur(4px);
+    }
+
+    .thumb-flora {
+      aspect-ratio: 1;
+      border-radius: 0.5rem;
+      overflow: hidden;
+      border: 2px solid transparent;
+      padding: 0;
+      background: none;
+      cursor: pointer;
+      opacity: 0.75;
+      transition: all 0.2s ease;
+    }
+    .thumb-flora.active, .thumb-flora:hover {
+      opacity: 1;
+      border-color: var(--primary);
+    }
+    .thumb-flora img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Cards de Acabamento */
+    .pot-card {
+      border: 2px solid var(--border-color);
+      border-radius: 0.75rem;
+      background-color: #ffffff;
+      padding: 0.75rem 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.2s ease;
+    }
+    .pot-card.active {
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(26, 56, 38, 0.08);
+    }
+
+    /* Botões de Ação */
+    .btn-add-flora {
+      background-color: var(--primary);
+      color: #ffffff;
+      border-radius: 50rem;
+      padding: 0.85rem 1.5rem;
+      font-weight: 600;
+      border: none;
+      transition: all 0.2s ease;
+    }
+    .btn-add-flora:hover {
+      background-color: var(--primary-hover);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .btn-buy-flora {
+      background-color: #ffffff;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+      border-radius: 50rem;
+      padding: 0.85rem 1.5rem;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+    .btn-buy-flora:hover {
+      background-color: var(--surface-subtle);
+      color: var(--primary-hover);
+    }
+
+    /* Accordion Custom */
+    .accordion-flora .accordion-item {
+      background-color: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 0.75rem !important;
+      margin-bottom: 0.75rem;
+      overflow: hidden;
+    }
+    .accordion-flora .accordion-button {
+      background-color: #ffffff;
+      color: var(--primary);
+      font-weight: 600;
+      box-shadow: none !important;
+      padding: 1.15rem 1.25rem;
+    }
+    .accordion-flora .accordion-button:not(.collapsed) {
+      background-color: var(--surface-subtle);
+      color: var(--primary);
+    }
+
+    /* Rodapé Invertido */
+    footer {
+      background-color: #ebf7ed;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-color);
+    }
+  </style>
+<meta content="web_standard" name="shell-type"/></head>
+<body>
+<!-- 1. Barra Superior de Frete Grátis -->
+<div class="top-announcement py-2 px-3 text-center">
+<div class="container d-flex align-items-center justify-content-center gap-2">
+<i class="bi bi-truck fs-6"></i>
+<span>Frete grátis para compras acima de R$ 250 • Entrega expressa com embalagem botânica segura</span>
+</div>
+</div>
+<!-- 2. Navbar Principal -->
+<header class="navbar-flora sticky-top py-3">
+<div class="container">
+<div class="row align-items-center">
+<!-- Logo redirecionando para a home -->
+<div class="col-6 col-lg-3 d-flex align-items-center">
+<a class="brand-title d-flex align-items-center gap-2" href="index.html">
+<i class="bi bi-flower1 text-success fs-3"></i>
+<span>Flora Urbana</span>
+</a>
+</div>
+<!-- Links Centrais -->
+<div class="d-none d-lg-flex col-lg-3 align-items-center gap-3">
+<a class="nav-flora-link" href="catalogo.html">Catálogo de Plantas</a>
+<a class="nav-flora-link active" href="#">Destaques</a>
+</div>
+<!-- Barra de Busca -->
+<div class="d-none d-md-block col-md-4 col-lg-3">
+<div class="input-group">
+<span class="input-group-text bg-white border-end-0 text-muted"><i class="bi bi-search"></i></span>
+<input class="form-control border-start-0 ps-0" placeholder="Buscar jiboia, costela-de-adão, vasos..." type="text"/>
+</div>
+</div>
+<!-- Perfil e Sacola -->
+<div class="col-6 col-md-2 col-lg-3 d-flex align-items-center justify-content-end gap-3">
+<a class="d-flex align-items-center gap-2 text-decoration-none text-dark" href="perfil.html">
+<div class="rounded-circle bg-success text-white d-flex align-items-center justify-content-center" style="width: 34px; height: 34px;">
+<i class="bi bi-person-fill"></i>
+</div>
+<span class="d-none d-xl-inline small fw-semibold">Minha Conta</span>
+</a>
+<button class="btn-sacola-flora" type="button">
+<i class="bi bi-bag"></i>
+<span class="d-none d-sm-inline">Sacola</span>
+<span class="badge bg-warning text-dark rounded-pill ms-1">3</span>
+</button>
+</div>
+</div>
+</div>
+</header>
+<!-- 3. Breadcrumb -->
+<div class="py-2 border-bottom" style="background-color: var(--surface-subtle);">
+<div class="container d-flex justify-content-between align-items-center small text-muted">
+<nav aria-label="breadcrumb">
+<ol class="breadcrumb mb-0">
+<li class="breadcrumb-item"><a class="text-decoration-none text-muted" href="index.html">Início</a></li>
+<li class="breadcrumb-item"><a class="text-decoration-none text-muted" href="catalogo.html">Catálogo</a></li>
+<li aria-current="page" class="breadcrumb-item active text-dark fw-semibold">Figueira-Lira 'Bambino'</li>
+</ol>
+</nav>
+<span class="d-none d-sm-inline text-success fw-medium"><i class="bi bi-patch-check-fill me-1"></i> Espécime Catalogado • Lote #FL-2025</span>
+</div>
+</div>
+<!-- 4. Seção do Produto -->
+<main class="py-5"><div class="flex flex-col w-full">
+<div class="container px-3 px-md-4 py-2">
+<div class="row g-4 g-xl-5">
+<!-- Coluna Esquerda: Galeria Fotográfica & Indicadores Visuais -->
+<div class="col-12 col-lg-6">
+<div class="position-sticky" style="top: 100px;">
+<!-- Imagem Principal Hero do Produto -->
+<div class="product-hero-image shadow-sm mb-3 position-relative">
+<img alt="Figueira-Lira Bambino em Vaso de Terracota" class="w-100 h-100 object-fit-cover" data-alt="A lush and vibrant Ficus lyrata Bambino plant with compact fiddle-shaped glossy green leaves potted inside a warm terracotta artisanal ceramic pot, standing on a soft limestone floor in a sunlit Scandinavian minimalist living room with warm morning light streaming through sheer curtains." id="mainPlantImage" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsUVR0mnfihtkZWOHelfyvQrMDBzOr1QAEHqutVqMeRIpxUUFX3yJXeQkOsBBaG4LiwRLFKW_t8DbiN1zS_aBK6RVDwFM-9FRweoSkE_Swt69PfMtbZvrH9beN1muPAYeO9zmNCs-vScNPbM9DbBMMLzTO3BqXwgYkulhlDvnUcE335q7kZWIpCeJk8uxdSCVERdi5SCpVwFm_gxWKQ7bfFIwQdiRFe_p0n3kJ9UoD"/>
+<!-- Badges Flutuantes Superiores -->
+<div class="position-absolute top-0 start-0 p-3 d-flex flex-wrap gap-2">
+<span class="badge-floating d-inline-flex align-items-center gap-1 shadow-sm">
+<i class="bi bi-shield-check text-warning"></i>
+                Entrega Blindada
+              </span>
+<span class="badge-floating-white d-inline-flex align-items-center gap-1 shadow-sm">
+<i class="bi bi-droplet-fill text-success"></i>
+                Climatizada em Estufa
+              </span>
+</div>
+<!-- Botão de Favoritar Flutuante -->
+<div class="position-absolute top-0 end-0 p-3">
+<button class="btn btn-light rounded-circle shadow-sm p-2 d-flex align-items-center justify-content-center border-0 text-success" onclick="this.classList.toggle('text-danger'); this.querySelector('i').classList.toggle('bi-heart'); this.querySelector('i').classList.toggle('bi-heart-fill');" style="width: 40px; height: 40px;" title="Salvar na lista de desejos" type="button">
+<i class="bi bi-heart fs-6"></i>
+</button>
+</div>
+<!-- Tarja Inferior Transparente de Métricas -->
+<div class="position-absolute bottom-0 start-0 end-0 p-3 text-white d-flex align-items-center justify-content-between" style="background: linear-gradient(180deg, rgba(20,30,24,0) 0%, rgba(20,30,24,0.85) 100%);">
+<div class="d-flex align-items-center gap-2 small">
+<i class="bi bi-rulers text-warning"></i>
+<span class="fw-medium">Altura estimada: 45cm - 55cm (com vaso)</span>
+</div>
+<span class="badge bg-light text-dark rounded-pill px-2 py-1 fw-semibold" style="font-size: 0.7rem;">Porte Médio</span>
+</div>
+</div>
+<!-- Galeria de 4 Miniaturas -->
+<div class="row g-2" id="galleryThumbs">
+<div class="col-3">
+<button class="thumb-flora active w-100" onclick="switchImage(this, 'placeholder', 'Lush Ficus lyrata Bambino in handcrafted terracotta planter front view, vibrant deep green foliage with bright natural daylight in a warm interior.')" type="button">
+<img alt="Miniatura 1 - Planta Completa" data-alt="Close-up botanical studio portrait of a Ficus lyrata Bambino in terracotta ceramic pot, bright ambient light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAemn5C5si5gJ_WcPNwHEsNSY45E4odOyum9I2IV_XVM1CB3GATPl-gNeKJuLtND2bURwUUa2cPUSmEJZYaz8uLslxS_barP42Z-Hmc8D51hoDy5LvmYmBYZvJ_-qE2MvQqRrlmORQck5P_tFdOoiLlz7AcZJiWQxqgjeUDiCGMr9n7iolYg6TM-6jhdLbEWmwAMnV6hYSeQfG18czu6Sb7GjjG-As4uKAciuOhWvW"/>
+</button>
+</div>
+<div class="col-3">
+<button class="thumb-flora w-100" onclick="switchImage(this, 'placeholder', 'Macro macro photography showing the leathery texture and sculptural veins of healthy green leaves of Ficus lyrata with dewdrops under gentle sunlight.')" type="button">
+<img alt="Miniatura 2 - Detalhe das Folhas" data-alt="Macro detail of deep green sculptural leaf veins of Ficus lyrata Bambino plant with delicate dewdrops." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_A2tnMvZLZAjqnbhqeRI9HSGpztmoUU33s1mTbHuqcUosPPgTOs_utl17rd-_o8CoM1bFSrGviGKvvKKSSMraDgqVtUwvbtMcMz5F3EIPkHhNeHnYgcha2Vh1x8RKfcy4hODPQMgZhBwC5vcuG1mrYVJY8aqgh_8J4DjWSbnZCw9LyFOxaYDlVZpGtJpfk65wAQmZb8XNxKhiaVjblCOYaRdlyb5-grP6ZcgDcAzr"/>
+</button>
+</div>
+<div class="col-3">
+<button class="thumb-flora w-100" onclick="switchImage(this, 'placeholder', 'Artisanal organic terracotta ceramic pot with natural fired clay texture, smooth curved silhouette with drainage dish on natural oak wood surface.')" type="button">
+<img alt="Miniatura 3 - Vaso de Cerâmica" data-alt="Handmade terracotta ceramic planter showing earthy tactile clay finish and matching saucer." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbVP9Qc-YvCCVOUuzVlcuoprj19YBGMtI_N9-i7OAkNOHCB1qfmmDAkOrADQpgbGfafQjFwBICMP_sCwciTM5ThfOFJHx9YvezdqGm2g6ASSYMIsp3A-QW7hMvUedoLj3tUkJ9KK6EPVtD_Vmm98E_d29Sq-Y95dqIYdFCL1nVOjOGKIu99jPJgfpOJ6A99qXvpK-tckmSKnME8m3IeB3RBt157tvIIU649htHkCyg"/>
+</button>
+</div>
+<div class="col-3">
+<button class="thumb-flora w-100" onclick="switchImage(this, 'placeholder', 'Cozy lifestyle interior with Figueira-Lira Bambino styled on a low credenza beside art books and linen cushions, sunlit afternoon warmth.')" type="button">
+<img alt="Miniatura 4 - No Ambiente" data-alt="Figueira-Lira plant positioned gracefully in modern organic living room setting near window." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6Df0rt8b_8B4MpjU2I4n5yYxwGQl0YWJxgts7tfgnUkpU9j74MzdfqKFGdxwO9vDidIZcnBtq81EQeqCxG0j5t2sdS6Dz4hUjBt2gVjSL8rFyLoNt5WPSHjOHsWhN5tMwkeo_jd_Mnjp2FdHTaucTdDMyj4OaEq9sj8Psn9Nyu2BCEbVixXNyaefrukGAeAphhugBRZifrFYsya1g8kKHJAncNwD4rODqH3mXhAyM"/>
+</button>
+</div>
+</div>
+<!-- Garantias Visuais Rápidas -->
+<div class="mt-4 p-3 rounded-3" style="background-color: #ffffff; border: 1px solid var(--border-color);">
+<div class="row text-center g-2">
+<div class="col-4 border-end" style="border-color: var(--border-color) !important;">
+<i class="bi bi-box-seam text-success fs-5 mb-1 d-block"></i>
+<div class="fw-bold small text-dark">Caixa Biofílica</div>
+<div class="text-muted" style="font-size: 0.72rem;">Embalagem térmica sem plástico</div>
+</div>
+<div class="col-4 border-end" style="border-color: var(--border-color) !important;">
+<i class="bi bi-arrow-repeat text-success fs-5 mb-1 d-block"></i>
+<div class="fw-bold small text-dark">Garantia 30 Dias</div>
+<div class="text-muted" style="font-size: 0.72rem;">Substituição se não adaptar</div>
+</div>
+<div class="col-4">
+<i class="bi bi-chat-heart text-success fs-5 mb-1 d-block"></i>
+<div class="fw-bold small text-dark">SOS Botânico</div>
+<div class="text-muted" style="font-size: 0.72rem;">Suporte por WhatsApp</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Coluna Direita: Informações, Opções & Compra -->
+<div class="col-12 col-lg-6">
+<div class="ps-lg-2">
+<!-- Selo de Categoria & Avaliação -->
+<div class="d-flex align-items-center justify-content-between mb-2">
+<span class="badge rounded-pill px-3 py-1 fw-bold text-uppercase" style="background-color: var(--surface-subtle); color: var(--primary); font-size: 0.72rem; letter-spacing: 0.05em;">
+              Variedade Compacta
+            </span>
+<div class="d-flex align-items-center gap-1 text-warning small">
+<i class="bi bi-star-fill"></i>
+<i class="bi bi-star-fill"></i>
+<i class="bi bi-star-fill"></i>
+<i class="bi bi-star-fill"></i>
+<i class="bi bi-star-fill"></i>
+<span class="text-dark fw-bold ms-1">4.9</span>
+<a class="text-muted text-decoration-none small ms-1" href="#avaliacoes">(42 avaliações)</a>
+</div>
+</div>
+<!-- Título Principal & Subtítulo Botânico -->
+<h1 class="font-serif fw-bold display-6 text-dark mb-1">Figueira-Lira 'Bambino'</h1>
+<p class="text-muted fst-italic mb-3 pb-2 border-bottom" style="border-color: var(--border-color) !important;">
+            Ficus lyrata 'Bambino' • Família Moraceae
+          </p>
+<!-- Bloco de Preço -->
+<div class="p-3 rounded-3 mb-4" style="background-color: #ffffff; border: 1px solid var(--border-color);">
+<div class="d-flex align-items-baseline gap-2 mb-1">
+<span class="text-muted text-decoration-line-through small">R$ 109,00</span>
+<span class="fs-6 fw-semibold text-danger text-uppercase">Por apenas</span>
+<span class="font-serif fs-2 fw-bold text-dark">R$ <span id="priceDisplay">89,90</span></span>
+</div>
+<div class="d-flex flex-wrap align-items-center gap-3">
+<span class="text-muted small">
+<i class="bi bi-credit-card me-1 text-success"></i> Ou em <strong>3x de R$ 29,96</strong> sem juros
+              </span>
+<span class="badge rounded-pill px-2.5 py-1 fw-semibold" style="background-color: #d1f2d9; color: #12542a; font-size: 0.78rem;">
+<i class="bi bi-qr-code me-1"></i> 5% OFF no PIX (R$ 85,40)
+              </span>
+</div>
+</div>
+<!-- Descrição Curatorial -->
+<p class="text-muted mb-4" style="font-size: 0.95rem; line-height: 1.65;">
+            Uma das espécies mais desejadas do design de interiores contemporâneo em sua versão anã refinada. A <strong>Figueira-Lira Bambino</strong> preserva as distintas folhas coriáceas em formato de lira com porte compacto adaptado para mesas de centro, estantes iluminadas e aparadores urbanos.
+          </p>
+<!-- Ficha Rápida de Necessidades (Care Indicator Metric Bar) -->
+<div class="row g-2 mb-4">
+<div class="col-4">
+<div class="p-2 text-center rounded-3 h-100" style="background-color: var(--surface-subtle); border: 1px solid var(--border-color);">
+<i class="bi bi-brightness-high fs-5 text-warning mb-1 d-block"></i>
+<span class="fw-bold small text-dark d-block">Luz Indireta</span>
+<span class="text-muted" style="font-size: 0.7rem;">Sol filtrado abundante</span>
+</div>
+</div>
+<div class="col-4">
+<div class="p-2 text-center rounded-3 h-100" style="background-color: var(--surface-subtle); border: 1px solid var(--border-color);">
+<i class="bi bi-droplet-half fs-5 text-primary mb-1 d-block"></i>
+<span class="fw-bold small text-dark d-block">1x a 2x Semana</span>
+<span class="text-muted" style="font-size: 0.7rem;">Solo levemente seco</span>
+</div>
+</div>
+<div class="col-4">
+<div class="p-2 text-center rounded-3 h-100" style="background-color: var(--surface-subtle); border: 1px solid var(--border-color);">
+<i class="bi bi-shield-exclamation fs-5 text-danger mb-1 d-block"></i>
+<span class="fw-bold small text-dark d-block">Atenção a Pets</span>
+<span class="text-muted" style="font-size: 0.7rem;">Seiva tóxica para cães/gatos</span>
+</div>
+</div>
+</div>
+<!-- Seletor de Vaso de Cerâmica -->
+<div class="mb-4">
+<div class="d-flex align-items-center justify-content-between mb-2">
+<label class="form-label fw-bold text-dark mb-0 small text-uppercase" style="letter-spacing: 0.04em;">
+                Acabamento do Vaso Artesanal
+              </label>
+<span class="text-muted small fw-medium" id="selectedPotName">Terracota Cru</span>
+</div>
+<div class="row g-2">
+<!-- Opção 1: Terracota Cru -->
+<div class="col-6">
+<div class="pot-card active" onclick="selectPot(this, 'Terracota Cru', 89.90)">
+<div class="d-flex align-items-center gap-2">
+<span class="rounded-circle shadow-sm" style="width: 22px; height: 22px; background-color: #c85a32; display: inline-block;"></span>
+<div>
+<div class="fw-bold small text-dark">Terracota Cru</div>
+<div class="text-muted" style="font-size: 0.72rem;">Padrão botânico (+ R$ 0)</div>
+</div>
+</div>
+<i class="bi bi-check-circle-fill text-success fs-5 pot-check"></i>
+</div>
+</div>
+<!-- Opção 2: Verde Oliva Esmaltado -->
+<div class="col-6">
+<div class="pot-card" onclick="selectPot(this, 'Verde Oliva', 124.90)">
+<div class="d-flex align-items-center gap-2">
+<span class="rounded-circle shadow-sm" style="width: 22px; height: 22px; background-color: #45664e; display: inline-block;"></span>
+<div>
+<div class="fw-bold small text-dark">Verde Oliva</div>
+<div class="text-muted" style="font-size: 0.72rem;">Esmalte vitrificado (+ R$ 35)</div>
+</div>
+</div>
+<i class="bi bi-circle text-muted fs-5 pot-check"></i>
+</div>
+</div>
+</div>
+</div>
+<!-- Controles de Compra e Quantidade -->
+<div class="d-flex flex-column flex-sm-row align-items-stretch gap-2 mb-3">
+<!-- Seletor de Quantidade -->
+<div class="d-flex align-items-center justify-content-between rounded-pill px-2 py-1" style="background-color: #ffffff; border: 2px solid var(--border-color); min-width: 130px;">
+<button class="btn btn-sm btn-link text-dark p-1 text-decoration-none" onclick="changeQty(-1)" type="button">
+<i class="bi bi-dash-lg"></i>
+</button>
+<span class="fw-bold px-2" id="productQty">1</span>
+<button class="btn btn-sm btn-link text-dark p-1 text-decoration-none" onclick="changeQty(1)" type="button">
+<i class="bi bi-plus-lg"></i>
+</button>
+</div>
+<!-- Botão Adicionar à Sacola -->
+<button class="btn-add-flora flex-grow-1 d-flex align-items-center justify-content-center gap-2" onclick="showFeedbackToast()" type="button">
+<i class="bi bi-bag-plus"></i>
+<span>Adicionar à Sacola</span>
+</button>
+</div>
+<!-- Botão de Finalização Direta (Destaque) -->
+<button class="btn w-100 rounded-pill py-3 fw-bold shadow-sm d-flex align-items-center justify-content-center gap-2 mb-4" onmouseout="this.style.opacity='1'" onmouseover="this.style.opacity='0.92'" style="background-color: var(--terracota); color: #ffffff; transition: opacity 0.2s;" type="button">
+<i class="bi bi-lightning-charge-fill"></i>
+<span>Finalizar Compra Agora</span>
+</button>
+<!-- Simulação de Frete com CEP -->
+<div class="p-3 rounded-3 mb-4" style="background-color: #ffffff; border: 1px solid var(--border-color);">
+<label class="form-label small fw-bold text-dark mb-1">
+<i class="bi bi-truck me-1 text-success"></i> Calcular prazo e frete para sua região
+            </label>
+<div class="input-group">
+<input class="form-control" id="cepInput" maxlength="9" placeholder="00000-000" type="text"/>
+<button class="btn btn-success fw-semibold px-4" onclick="calculateShipping()" type="button">Calcular</button>
+</div>
+<div class="mt-2 small text-muted d-none" id="shippingResult">
+<div class="d-flex justify-content-between py-1 border-bottom">
+<span><strong class="text-dark">Entrega Expressa Especializada:</strong> 2 dias úteis</span>
+<span class="fw-bold text-success">Grátis</span>
+</div>
+<div class="d-flex justify-content-between pt-1">
+<span class="text-muted" style="font-size: 0.75rem;"><i class="bi bi-info-circle me-1"></i> Acondicionamento com substrato umedecido e contenção de folhas.</span>
+</div>
+</div>
+</div>
+<!-- Accordion com Instruções de Cultivo e Ambientes -->
+<div class="accordion accordion-flora" id="plantCareAccordion">
+<!-- Iluminação e Ambiente -->
+<div class="accordion-item shadow-none">
+<h2 class="accordion-header" id="headingLight">
+<button aria-controls="collapseLight" aria-expanded="false" class="accordion-button collapsed" data-bs-target="#collapseLight" data-bs-toggle="collapse" type="button">
+<i class="bi bi-sun me-2 text-warning"></i> Iluminação e Ambiente Ideal
+                </button>
+</h2>
+<div aria-labelledby="headingLight" class="accordion-collapse collapse" data-bs-parent="#plantCareAccordion" id="collapseLight">
+<div class="accordion-body small text-muted pt-0" style="line-height: 1.6;">
+                  A Ficus Bambino prospera intensamente sob claridade abundante filtrada. Posicione-a próxima a janelas voltadas para leste ou norte. Evite exposição ao sol direto das 11h às 15h para prevenir queimaduras nas pontas foliares. Gire o vaso a cada duas semanas para estimular desenvolvimento simétrico da copa.
+                </div>
+</div>
+</div>
+<!-- Frequência de Rega -->
+<div class="accordion-item shadow-none">
+<h2 class="accordion-header" id="headingWater">
+<button aria-controls="collapseWater" aria-expanded="false" class="accordion-button collapsed" data-bs-target="#collapseWater" data-bs-toggle="collapse" type="button">
+<i class="bi bi-droplet me-2 text-primary"></i> Frequência de Rega e Umidade
+                </button>
+</h2>
+<div aria-labelledby="headingWater" class="accordion-collapse collapse" data-bs-parent="#plantCareAccordion" id="collapseWater">
+<div class="accordion-body small text-muted pt-0" style="line-height: 1.6;">
+                  O teste do toque é infalível: sinta os primeiros 3 centímetros de terra antes de regar. Se a terra estiver seca, irrigue uniformemente até a água escoar pelo orifício inferior do vaso de cerâmica. Em dias secos ou com uso de ar-condicionado, borrife água desmineralizada nas folhas 2 vezes por semana.
+                </div>
+</div>
+</div>
+<!-- Adubação & Substrato -->
+<div class="accordion-item shadow-none">
+<h2 class="accordion-header" id="headingSoil">
+<button aria-controls="collapseSoil" aria-expanded="false" class="accordion-button collapsed" data-bs-target="#collapseSoil" data-bs-toggle="collapse" type="button">
+<i class="bi bi-flower2 me-2 text-success"></i> Substrato Botânico &amp; Nutrição
+                </button>
+</h2>
+<div aria-labelledby="headingSoil" class="accordion-collapse collapse" data-bs-parent="#plantCareAccordion" id="collapseSoil">
+<div class="accordion-body small text-muted pt-0" style="line-height: 1.6;">
+                  Seu exemplar é entregue plantado em nosso composto orgânico exclusivo com fibra de coco, perlita e casca de pinus compostada. A adubação deve ser realizada nos meses quentes (primavera/verão) a cada 30 dias com fertilizante bioativador de folhagens.
+                </div>
+</div>
+</div>
+</div>
+<!-- Toast Flutuante de Feedback ao Adicionar ao Carrinho -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1080;">
+<div aria-atomic="true" aria-live="assertive" class="toast align-items-center text-white border-0 shadow-lg" id="cartToast" role="alert" style="background-color: var(--primary);">
+<div class="d-flex">
+<div class="toast-body d-flex align-items-center gap-2">
+<i class="bi bi-check-circle-fill text-warning fs-5"></i>
+<span><strong>Figueira-Lira 'Bambino'</strong> adicionada à sua sacola com sucesso!</span>
+</div>
+<button aria-label="Fechar" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" type="button"></button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+  // Função para trocar imagem principal da galeria
+  function switchImage(buttonElement, src, altPrompt) {
+    const mainImg = document.getElementById('mainPlantImage');
+    if (mainImg) {
+      mainImg.src = src;
+      mainImg.setAttribute('data-alt', altPrompt);
+    }
+    const thumbs = document.querySelectorAll('#galleryThumbs .thumb-flora');
+    thumbs.forEach(t => t.classList.remove('active'));
+    buttonElement.classList.add('active');
+  }
+
+  // Função para seletor de acabamento de vaso
+  function selectPot(cardElement, potName, price) {
+    document.querySelectorAll('.pot-card').forEach(card => {
+      card.classList.remove('active');
+      const icon = card.querySelector('.pot-check');
+      if (icon) {
+        icon.className = 'bi bi-circle text-muted fs-5 pot-check';
+      }
+    });
+
+    cardElement.classList.add('active');
+    const activeIcon = cardElement.querySelector('.pot-check');
+    if (activeIcon) {
+      activeIcon.className = 'bi bi-check-circle-fill text-success fs-5 pot-check';
+    }
+
+    const potLabel = document.getElementById('selectedPotName');
+    if (potLabel) potLabel.textContent = potName;
+
+    const priceLabel = document.getElementById('priceDisplay');
+    if (priceLabel) priceLabel.textContent = price.toFixed(2).replace('.', ',');
+  }
+
+  // Quantidade de produto
+  let currentQuantity = 1;
+  function changeQty(delta) {
+    currentQuantity += delta;
+    if (currentQuantity < 1) currentQuantity = 1;
+    if (currentQuantity > 10) currentQuantity = 10;
+    const qtySpan = document.getElementById('productQty');
+    if (qtySpan) qtySpan.textContent = currentQuantity;
+  }
+
+  // Calcular frete simulado
+  function calculateShipping() {
+    const input = document.getElementById('cepInput');
+    const result = document.getElementById('shippingResult');
+    if (input && input.value.trim().length >= 8) {
+      result.classList.remove('d-none');
+    } else {
+      alert('Por favor, informe um CEP válido com 8 dígitos.');
+    }
+  }
+
+  // Toast feedback
+  function showFeedbackToast() {
+    const toastEl = document.getElementById('cartToast');
+    if (toastEl && window.bootstrap) {
+      const toast = new bootstrap.Toast(toastEl, { delay: 3500 });
+      toast.show();
+    }
+  }
+</script></main>
+<!-- 5. Rodapé com Layout Invertido -->
+<footer class="py-5 mt-auto">
+<div class="container">
+<div class="row g-4 align-items-center">
+<!-- Coluna de Contato / Atendimento à esquerda -->
+<div class="col-12 col-md-4">
+<h5 class="fw-bold text-dark mb-3">Atendimento Botânico</h5>
+<p class="text-muted small mb-1"><i class="bi bi-geo-alt me-2 text-success"></i> São Paulo, SP • Entrega em todo o Brasil</p>
+<p class="text-muted small mb-1"><i class="bi bi-envelope me-2 text-success"></i> contato@floraurbana.com.br</p>
+<p class="text-muted small"><i class="bi bi-whatsapp me-2 text-success"></i> (11) 98765-4321</p>
+</div>
+<!-- Links de Navegação centralizados -->
+<div class="col-12 col-md-4 text-md-center">
+<h5 class="fw-bold text-dark mb-3">Navegação Rápida</h5>
+<ul class="list-unstyled d-flex justify-content-md-center gap-3 small">
+<li><a class="text-decoration-none text-muted" href="catalogo.html">Catálogo</a></li>
+<li><a class="text-decoration-none text-muted" href="produto.html">Produtos</a></li>
+<li><a class="text-decoration-none text-muted" href="login.html">Entrar / Cadastro</a></li>
+<li><a class="text-decoration-none text-muted" href="perfil.html">Meu Perfil</a></li>
+</ul>
+</div>
+<!-- Marca e identidade à direita -->
+<div class="col-12 col-md-4 text-md-end">
+<h4 class="font-serif fw-bold text-dark mb-1">Flora Urbana</h4>
+<p class="text-muted small mb-0">Design biofílico e curadoria de plantas cultivadas com respeito ao ciclo natural.</p>
+</div>
+</div>
+<div class="border-top border-secondary-subtle mt-4 pt-3 text-center text-muted small">
+        © 2025 Flora Urbana. Todos os direitos reservados. 100% Bootstrap 5.3 puro, sem Tailwind CSS.
+      </div>
+</div>
+</footer>
+<!-- Bootstrap 5.3.3 Bundle JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body></html>
