@@ -17,59 +17,73 @@
   <!-- Bootstrap Icons -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
   <!-- CSS Customizado da Página -->
-  <link href="home.css" rel="stylesheet"/>
+  <link href="/assets/css/home.css" rel="stylesheet" />
 </head>
 
 <body>
-  <!-- Top Announcement Bar -->
-  <div class="announcement-bar text-center">
-    <div class="container d-flex align-items-center justify-content-center gap-2">
-      <i class="bi bi-truck fs-6"></i>
-      <span>Frete grátis para compras acima de R$ 250 • Entrega expressa com embalagem botânica segura</span>
-    </div>
-  </div>
   <!-- Header Navigation -->
-  <header class="site-header sticky-top py-3">
-    <div class="container d-flex align-items-center justify-content-between">
-      <!-- Brand & Navigation links -->
-      <div class="d-flex align-items-center gap-4">
-        <a class="d-flex align-items-center gap-2 text-decoration-none" href="home.html">
-          <img alt="Flora Urbana logo" class="img-fluid"
-            src="https://lh3.googleusercontent.com/aida/AEtjO1UiB0m5fzRkfQzhpKUc1gI9Ebaai2S63T5gyHztfcF9XjYpe43SGIU9hyfTnKYwtYEpc112px0ugIpots2x0cSyZrm_JAq_Ge7xB_iGwm3sP50fqvSMIlipoG4VoW8w4oNvJG24hQ8aFRm4l3LPAhktLjrHCLSdSndhWNaEKuHX8-hT7_k9U3BbabDArZLlUqRP0ZRAu2YiOHHeG7_Ot2b4_r1b1cFuHM9l0RsxmnfrFNs5asRXv4aXQDM"
-            style="height: 32px;" />
-          <span class="fs-4 font-playfair fw-semibold text-fu-primary">Flora Urbana</span>
-        </a>
-        <nav class="d-none d-lg-flex align-items-center gap-3 ms-2">
-          <a class="text-fu-muted fw-normal px-2 py-1" href="#catalogo-section">Catálogo de Plantas</a>
-          <a class="text-fu-muted fw-normal px-2 py-1" href="#destaques">Destaques</a>
-        </nav>
-      </div>
-      <!-- Search Bar -->
-      <div class="d-none d-md-block flex-grow-1 mx-4" style="max-width: 380px;">
-        <div class="position-relative">
-          <i class="bi bi-search position-absolute top-50 start-0 translate-middle-y ms-3 text-fu-secondary"></i>
-          <input class="form-control search-input py-2" placeholder="Buscar jiboia, costela-de-adão, vasos..."
-            type="search" />
+  <header class="site-header sticky-top py-2 py-md-3">
+    <div class="container">
+      <!-- Navbar para Desktop e Tablets (≥ 768px): Marca, Catálogo, Busca, Conta e Sacola -->
+      <div class="d-none d-md-flex align-items-center justify-content-between flex-nowrap">
+        <!-- Marca & Catálogo -->
+        <div class="d-flex align-items-center gap-3 gap-lg-4 flex-shrink-0">
+          <a class="text-decoration-none" href="home.html">
+            <span class="fs-4 font-playfair fw-semibold text-fu-primary text-nowrap">Flora Urbana</span>
+          </a>
+          <nav>
+            <a class="text-fu-muted fw-normal px-2 py-1 text-nowrap" href="#catalogo-section">Catálogo de Plantas</a>
+          </nav>
+        </div>
+
+        <!-- Barra de Busca -->
+        <div class="header-search flex-grow-1 mx-3 mx-lg-4">
+          <div class="position-relative">
+            <i class="bi bi-search position-absolute top-50 start-0 translate-middle-y ms-3 text-fu-secondary"></i>
+            <input class="form-control search-input py-2" placeholder="Buscar..." type="search" />
+          </div>
+        </div>
+
+        <!-- Ações (Minha Conta & Sacola) -->
+        <div class="d-flex align-items-center gap-2 flex-shrink-0">
+          <button aria-label="Minha Conta" class="btn d-flex align-items-center gap-2 p-1 rounded-pill text-fu-primary"
+            data-bs-target="#authModal" data-bs-toggle="modal" type="button">
+            <img alt="Perfil" class="rounded-circle object-fit-cover" src="../assets/img/perfil.jpeg"
+              style="width: 34px; height: 34px;" />
+            <span class="fw-semibold small text-nowrap">Minha Conta</span>
+          </button>
+          <button aria-label="Sacola de compras"
+            class="btn btn-botanic-primary d-flex align-items-center gap-2 py-2 px-3" data-bs-target="#cartOffcanvas"
+            data-bs-toggle="offcanvas" type="button">
+            <i class="bi bi-bag"></i>
+            <span class="small fw-semibold text-nowrap">Sacola</span>
+          </button>
         </div>
       </div>
-      <!-- Actions (Account & Cart) -->
-      <div class="d-flex align-items-center gap-2">
-        <button aria-label="Buscar" class="btn btn-link text-dark d-md-none p-2" type="button">
-          <i class="bi bi-search fs-5"></i>
+
+      <!-- Navbar para SM e Mobile (< 768px): 4 colunas idênticas ocupando 100% da barra -->
+      <div class="mobile-nav-grid d-md-none">
+        <!-- 1. Home -->
+        <a href="home.html" class="btn btn-sm-nav" aria-label="Ir para Home">
+          <i class="bi bi-house-door fs-5" aria-hidden="true"></i>
+        </a>
+
+        <!-- 2. Catálogo de Plantas -->
+        <a href="#catalogo-section" class="btn btn-sm-nav" aria-label="Ir para o Catálogo de Plantas">
+          <i class="bi bi-flower1 fs-5" aria-hidden="true"></i>
+        </a>
+
+        <!-- 3. Sacola -->
+        <button type="button" class="btn btn-sm-nav" data-bs-target="#cartOffcanvas" data-bs-toggle="offcanvas"
+          aria-label="Ver sacola de compras">
+          <i class="bi bi-bag fs-5" aria-hidden="true"></i>
         </button>
-        <button aria-label="Minha Conta" class="btn d-flex align-items-center gap-2 p-1 rounded-pill text-fu-primary"
-          data-bs-target="#authModal" data-bs-toggle="modal" type="button">
-          <img alt="Perfil" class="rounded-circle object-fit-cover"
-            src="https://lh3.googleusercontent.com/aida/AEtjO1WQOfaX0CpQQpXD0NhG9QkGH1LT1Y6UWJFBaGaoX_53W7UaG263CzJv1v06dz_nE6-QvR-P37zbZaQqAofLCval6v6R-0AL8BG4nYK_NQh2-CE4KyGGGxJzYgydNVutdiqXerTe2-HVH1JK-YnZBovV3gmjMnhQ51qdxibMsygy6l7KBhU9dvc7EM-nfmovIdBb2Lpn0X5Xne0ykkqDwm9qAL_E8VkrHkB5cmBts4O9VRB_1d0OXNwkM7vI"
-            style="width: 34px; height: 34px;" />
-          <span class="d-none d-xl-inline fw-semibold small">Minha Conta</span>
-        </button>
-        <button aria-label="Sacola de compras"
-          class="btn btn-botanic-primary d-flex align-items-center gap-2 py-2 px-3 ms-1" data-bs-target="#cartOffcanvas"
-          data-bs-toggle="offcanvas" type="button">
-          <i class="bi bi-bag"></i>
-          <span class="d-none d-sm-inline small fw-semibold">Sacola</span>
-          <span class="badge-cart">3</span>
+
+        <!-- 4. Meu Perfil -->
+        <button type="button" class="btn btn-sm-nav" data-bs-target="#authModal" data-bs-toggle="modal"
+          aria-label="Abrir meu perfil">
+          <img alt="" class="rounded-circle object-fit-cover border border-white flex-shrink-0"
+            src="../assets/img/perfil.jpeg" width="22" height="22" />
         </button>
       </div>
     </div>
@@ -81,10 +95,6 @@
         <div class="row align-items-center g-5">
           <!-- Text Column -->
           <div class="col-lg-6">
-            <div class="pill-tag mb-3">
-              <i class="bi bi-flower1"></i>
-              <span>Natureza Viva &amp; Aclimatada</span>
-            </div>
             <h1 class="hero-title mb-3">
               Traga a serenidade da natureza para dentro do lar
             </h1>
@@ -97,11 +107,6 @@
                 <span>Explorar Catálogo</span>
                 <i class="bi bi-arrow-right"></i>
               </a>
-              <button class="btn btn-botanic-secondary d-inline-flex align-items-center gap-2"
-                data-bs-target="#cartOffcanvas" data-bs-toggle="offcanvas">
-                <i class="bi bi-bag"></i>
-                <span>Ver Sacola (3)</span>
-              </button>
             </div>
             <!-- Micro Botanical Metrics -->
             <div class="row pt-3 border-top border-light-subtle g-3" style="max-width: 520px;">
@@ -120,12 +125,12 @@
             </div>
           </div>
           <!-- Visual Hero Column -->
-          <div class="col-lg-6 position-relative text-center">
+          <div class="col-lg-6 d-none d-lg-block position-relative text-center">
             <div class="position-relative mx-auto" style="max-width: 480px;">
               <div class="rounded-4 overflow-hidden shadow-lg position-relative"
                 style="aspect-ratio: 4/5; background-color: var(--fu-surface-high);">
                 <img alt="Monstera Deliciosa em vaso cerâmica terracota" class="w-100 h-100 object-fit-cover"
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQ4rtqu7Q5lZ_naze3LEn0jZ5UHGwJKuO4ujIeIc_L-U8la1YYvWW_GJHXdaUk-ya8OPkA9dI3PNNDrjDSCz_x0WQvz69w489h6OUYNr6z8tplw18woAEGF258V56kwU2VeSvx-SBLmYuhH9X8nUZa88iuYDUoGg3k7CL3FGxh7A0rSJ22BUEc2kTJXttl1ZToWWbvS14Nk6sYDFC8o1CI7uy-W7mYa4cf7vt4DgDSODp9jqPgaj2-Cw" />
+                  src="../assets/img/Costela de adao.avif" />
                 <!-- Floating Top Pill Badge -->
                 <div
                   class="position-absolute top-0 start-0 m-3 px-3 py-1 bg-white rounded-pill shadow-sm d-flex align-items-center gap-2 small fw-semibold text-fu-primary">
@@ -141,7 +146,7 @@
                       <i class="bi bi-flower2 fs-4"></i>
                     </div>
                     <div>
-                      <div class="font-playfair fw-semibold text-fu-primary fs-5 mb-0">Monstera Deliciosa</div>
+                      <div class="font-playfair fw-semibold text-fu-primary fs-5 mb-0">Costela-De-Adão</div>
                       <div class="small text-fu-muted fst-italic">Vaso Terracota Orgânico • Tam. M</div>
                     </div>
                   </div>
@@ -153,78 +158,6 @@
                 </div>
               </div>
             </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- Ambientes & Necessidades -->
-    <section class="py-5 bg-fu-surface">
-      <div class="container py-3">
-        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4">
-          <div>
-            <span class="small text-uppercase fw-bold text-fu-secondary tracking-widest">Filtros Vivos</span>
-            <h2 class="font-playfair text-fu-primary fs-2 fw-medium mt-1">Ambientes &amp; Necessidades</h2>
-          </div>
-          <p class="text-fu-muted mb-0 mt-2 mt-md-0" style="max-width: 420px;">
-            Selecione a planta que melhor se adapta à rotina da sua casa e aos níveis de luminosidade natural.
-          </p>
-        </div>
-        <div class="row g-3">
-          <!-- Card 1 -->
-          <div class="col-6 col-md-3">
-            <a class="category-card h-100" href="#catalogo-section">
-              <div class="p-1 mb-3 rounded-circle bg-fu-surface-container">
-                <img alt="Folhagens Sombra" class="category-img"
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrwVSDGhvLPAYutpkBq0GxslXQr9YDXRvNYnX2DsSltQAn8Q22aeCY_Ybq87Tt9JAFs6-emN_VHdcD2uGh4aZZyEUr6nr77wfZ2Ye_jiRz2JPmjkZ6clyK6J_GyGhVYs3HvcwH4m6Wg_aoUn8b1RVUnSdzXeXmDcnOLqv-6gxNfiBMbCh08iIVpPFtPPKSP3EJg1cx_OGu5znkW9RSdMgdI5dRcXBfBYci5ZXRZBTJpU19z-lOJQkDjw" />
-              </div>
-              <h5 class="fw-semibold text-fu-primary mb-1">Folhagens Sombra</h5>
-              <div class="small text-fu-muted mb-2">Luz baixa &amp; meia-sombra</div>
-              <div class="mt-auto small fw-bold text-fu-secondary d-flex align-items-center gap-1">
-                Ver 18 espécies <i class="bi bi-chevron-right"></i>
-              </div>
-            </a>
-          </div>
-          <!-- Card 2 -->
-          <div class="col-6 col-md-3">
-            <a class="category-card h-100" href="#catalogo-section">
-              <div class="p-1 mb-3 rounded-circle bg-fu-surface-container">
-                <img alt="Pet-Friendly" class="category-img"
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQ-ZO3h75zpMfw1VtHbjb_2Pgo4X_VvXP6gWivzxxH1Ts0qaV6xxzsPy6KERRxzQyljF62KnkBBRjGNhnp0TmmYlVJhR8Y5rnYs55qbnfXnqsFsU6Npgg6pnjb5u7k9GcaAuPfViidxIxsiJmzlXoYEaA0Hray0iUSmiRvMCPVUW5KoGeP0B_5fgfn3pb8neQvs9D_jV4sFrVRhkwlJYbP7C6xDXZveUd8GIvipXYTR1TP6DHOROzgxA" />
-              </div>
-              <h5 class="fw-semibold text-fu-primary mb-1">Pet-Friendly</h5>
-              <div class="small text-fu-muted mb-2">100% não tóxicas a pets</div>
-              <div class="mt-auto small fw-bold text-fu-secondary d-flex align-items-center gap-1">
-                Ver 24 espécies <i class="bi bi-chevron-right"></i>
-              </div>
-            </a>
-          </div>
-          <!-- Card 3 -->
-          <div class="col-6 col-md-3">
-            <a class="category-card h-100" href="#catalogo-section">
-              <div class="p-1 mb-3 rounded-circle bg-fu-surface-container">
-                <img alt="Luz Indireta" class="category-img"
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQ8MKkxxxeyyMcAKb2sPMrYoWXxL_xXvEkMuOc2gvgIftSR1QMA5Aeb4fyxTqQM1x2EZyztSTCmyJVvgKvn6KCsiKdr7FvcvntrAyzJAnDgw4j5NcNUO5d_ZqML8SUsLvGmsrtpUcx3AsNQNF5RGycO7-ETcvAJJD4nGTBrVt-gIZG5KSkzAGQiQD_wkD9B4zsIB8frc13U_FpdB8_qNB_QB7t8IdzMAgB15dE-Jep-6aTCLcamhH1kA" />
-              </div>
-              <h5 class="fw-semibold text-fu-primary mb-1">Luz Indireta</h5>
-              <div class="small text-fu-muted mb-2">Salas e escritórios claros</div>
-              <div class="mt-auto small fw-bold text-fu-secondary d-flex align-items-center gap-1">
-                Ver 32 espécies <i class="bi bi-chevron-right"></i>
-              </div>
-            </a>
-          </div>
-          <!-- Card 4 -->
-          <div class="col-6 col-md-3">
-            <a class="category-card h-100" href="#catalogo-section">
-              <div class="p-1 mb-3 rounded-circle bg-fu-surface-container">
-                <img alt="Fácil Cuidado" class="category-img"
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuAc3Kla3Gqf67rrT0dhyjTstOfeMh95QQx5IHngIm1ghHt2FyWO__ACbOc9lut2Wp5u6ubQGkNKJPW0S3mMAJXpu505oyKrjYUMZSusbhollAJp4GjAELLK4dS2xEfe3XdZTgCtRdSX84RXzyHeD3YHVBwjhJjdtCSYYATf3isuiUV-R3MZwEzZLxMwuAS9TtiBM3wxDXXljQScG9l6wvjVEzMCG6dzCzaieyz3wsJgVc7qTWz6I2KmGg" />
-              </div>
-              <h5 class="fw-semibold text-fu-primary mb-1">Fácil Cuidado</h5>
-              <div class="small text-fu-muted mb-2">Rega quinzenal &amp; resistentes</div>
-              <div class="mt-auto small fw-bold text-fu-secondary d-flex align-items-center gap-1">
-                Ver 15 espécies <i class="bi bi-chevron-right"></i>
-              </div>
-            </a>
           </div>
         </div>
       </div>
@@ -247,8 +180,7 @@
           <div class="col-sm-6 col-lg-3">
             <div class="card plant-card h-100">
               <div class="plant-img-wrapper">
-                <img alt="Figueira-Lira Bambino" class="plant-img"
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9s9XgyWli3A5HcuwRPrmYt8BVGlDaqQOMoAliCWvDbJzfKC1PMSy7VD8q8W6iSyEhy0ROtzbRd4DH-gtij0hmecVBCHkVClVNK4xCyRcMSurEQG8n2ZUASe2coKORr4jUP-TiqpTvyB9c3RPcawk8JUbuVkIiqq1DbGWx_Fmln6fAS9vTfrEJiSk8GJaILOK5Q9oaERr3zxfmeaHbsPKKGHR9loYcwf18Frjz9tbfkHJAjL1NwkuhkA" />
+                <img alt="Figueira-Lira Bambino" class="plant-img" src="../assets/img/Figueira-Lira 'Bambino'.jpg" />
                 <span class="badge position-absolute top-0 start-0 m-3 px-3 py-1 rounded-pill fw-bold"
                   style="background-color: var(--fu-secondary-container); color: var(--fu-on-secondary-container);">
                   Fácil Cuidado
@@ -258,26 +190,11 @@
                 </button>
               </div>
               <div class="card-body p-3 d-flex flex-column justify-content-between">
-                <div>
+                <div class="mb-3">
                   <span class="small fst-italic text-fu-muted d-block">Ficus lyrata 'Bambino'</span>
-                  <h3 class="fs-5 fw-bold text-fu-primary mt-1 mb-2 font-playfair">Figueira-Lira 'Bambino'</h3>
-                  <!-- Care Bar -->
-                  <div class="row g-1 text-center bg-fu-surface-container rounded-3 py-2 small mb-3 text-fu-muted">
-                    <div class="col-4">
-                      <i class="bi bi-brightness-high text-fu-secondary d-block"></i>
-                      <span style="font-size: 10px;">Luz Alta</span>
-                    </div>
-                    <div class="col-4">
-                      <i class="bi bi-droplet text-fu-secondary d-block"></i>
-                      <span style="font-size: 10px;">1x/semana</span>
-                    </div>
-                    <div class="col-4">
-                      <i class="bi bi-arrows-vertical text-fu-secondary d-block"></i>
-                      <span style="font-size: 10px;">45cm</span>
-                    </div>
-                  </div>
+                  <h3 class="fs-5 fw-bold text-fu-primary mt-1 mb-0 font-playfair">Figueira-Lira 'Bambino'</h3>
                 </div>
-                <div class="d-flex align-items-center justify-content-between pt-1 border-top border-light-subtle">
+                <div class="d-flex align-items-center justify-content-between pt-2 border-top border-light-subtle">
                   <div>
                     <span class="d-block text-fu-muted" style="font-size: 11px;">Valor unitário</span>
                     <span class="fw-bold fs-5 text-fu-primary">R$ 89,90</span>
@@ -294,8 +211,7 @@
           <div class="col-sm-6 col-lg-3">
             <div class="card plant-card h-100">
               <div class="plant-img-wrapper">
-                <img alt="Zamioculca Negra" class="plant-img"
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrF6Ee25NN51BR5jcgVbix6rw5Zha_-XfqIRKXA1WAggjWBAPz4kCIvou-PmsJx_ic7-SjfV11LJrY4Te6EdAg9SoNIDQUWkKYXOFZ6ZqR_oDhfF9wP4fjpEEaz1ayo4zCBM-Z7WM2ARQfjWeOYTqKnKo-HMN4qZsOZUwhYjTVo1fF6oU1C86mtBtOe9mXlJOSMaYS0gHWSJRRNJ3Guah9TOL1N9SX31mmVcSNdW5p5kPCSa_sAU4ITA" />
+                <img alt="Zamioculca Negra" class="plant-img" src="../assets/img/Zamioculca Negra.webp" />
                 <span class="badge position-absolute top-0 start-0 m-3 px-3 py-1 rounded-pill fw-bold"
                   style="background-color: var(--fu-surface-highest); color: var(--fu-on-surface);">
                   Sombra Total
@@ -305,25 +221,11 @@
                 </button>
               </div>
               <div class="card-body p-3 d-flex flex-column justify-content-between">
-                <div>
+                <div class="mb-3">
                   <span class="small fst-italic text-fu-muted d-block">Zamioculcas zamiifolia 'Raven'</span>
-                  <h3 class="fs-5 fw-bold text-fu-primary mt-1 mb-2 font-playfair">Zamioculca Negra</h3>
-                  <div class="row g-1 text-center bg-fu-surface-container rounded-3 py-2 small mb-3 text-fu-muted">
-                    <div class="col-4">
-                      <i class="bi bi-cloud text-fu-secondary d-block"></i>
-                      <span style="font-size: 10px;">Sombra</span>
-                    </div>
-                    <div class="col-4">
-                      <i class="bi bi-droplet text-fu-secondary d-block"></i>
-                      <span style="font-size: 10px;">1x/mês</span>
-                    </div>
-                    <div class="col-4">
-                      <i class="bi bi-arrows-vertical text-fu-secondary d-block"></i>
-                      <span style="font-size: 10px;">50cm</span>
-                    </div>
-                  </div>
+                  <h3 class="fs-5 fw-bold text-fu-primary mt-1 mb-0 font-playfair">Zamioculca Negra</h3>
                 </div>
-                <div class="d-flex align-items-center justify-content-between pt-1 border-top border-light-subtle">
+                <div class="d-flex align-items-center justify-content-between pt-2 border-top border-light-subtle">
                   <div>
                     <span class="d-block text-fu-muted" style="font-size: 11px;">Valor unitário</span>
                     <span class="fw-bold fs-5 text-fu-primary">R$ 114,00</span>
@@ -340,8 +242,7 @@
           <div class="col-sm-6 col-lg-3">
             <div class="card plant-card h-100">
               <div class="plant-img-wrapper">
-                <img alt="Jiboia Prateada" class="plant-img"
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7ZYtBBSvpwvEqJ_DHFc87p4qb1itOPTjJlQJy46GAL5FTjwDlSa-t-w8N1Vh2FPGl0zzntaCLulXyf3U6HncqdLwXBgPo4_Lx5iF8TV4JvJT_qM3t8ZuhSF4CWJe8AX51jJJDwZOc5tJE3KIBd6LDe6lXJvleIohnjke6XVTRdAWKeL1EzgRmKL4W3lJAEe4Iwj-o7e5Lucb4mMMzPsqXurP5Svv69c3Sg1GvHneiKwt3q8xNC859oA" />
+                <img alt="Jiboia Prateada" class="plant-img" src="../assets/img/Jiboia Prateada.jpeg" />
                 <span class="badge position-absolute top-0 start-0 m-3 px-3 py-1 rounded-pill fw-bold"
                   style="background-color: var(--fu-tertiary-fixed); color: var(--fu-on-tertiary-fixed);">
                   Pendente
@@ -351,25 +252,11 @@
                 </button>
               </div>
               <div class="card-body p-3 d-flex flex-column justify-content-between">
-                <div>
+                <div class="mb-3">
                   <span class="small fst-italic text-fu-muted d-block">Scindapsus pictus 'Argyraeus'</span>
-                  <h3 class="fs-5 fw-bold text-fu-primary mt-1 mb-2 font-playfair">Jiboia Prateada</h3>
-                  <div class="row g-1 text-center bg-fu-surface-container rounded-3 py-2 small mb-3 text-fu-muted">
-                    <div class="col-4">
-                      <i class="bi bi-cloud-sun text-fu-secondary d-block"></i>
-                      <span style="font-size: 10px;">Meia-luz</span>
-                    </div>
-                    <div class="col-4">
-                      <i class="bi bi-droplet text-fu-secondary d-block"></i>
-                      <span style="font-size: 10px;">2x/semana</span>
-                    </div>
-                    <div class="col-4">
-                      <i class="bi bi-arrows-vertical text-fu-secondary d-block"></i>
-                      <span style="font-size: 10px;">60cm ramo</span>
-                    </div>
-                  </div>
+                  <h3 class="fs-5 fw-bold text-fu-primary mt-1 mb-0 font-playfair">Jiboia Prateada</h3>
                 </div>
-                <div class="d-flex align-items-center justify-content-between pt-1 border-top border-light-subtle">
+                <div class="d-flex align-items-center justify-content-between pt-2 border-top border-light-subtle">
                   <div>
                     <span class="d-block text-fu-muted" style="font-size: 11px;">Valor unitário</span>
                     <span class="fw-bold fs-5 text-fu-primary">R$ 68,00</span>
@@ -386,8 +273,7 @@
           <div class="col-sm-6 col-lg-3">
             <div class="card plant-card h-100">
               <div class="plant-img-wrapper">
-                <img alt="Maranta Pavão" class="plant-img"
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUNQuP7NNy8X2oyTjBJb_KKeE_pWKYo_MB217y-3QQ6OtCnP_KzedHXKGrGfhhIZKFvm1C-Hc2LwIYxy3waFwuKcVAS_CT4DxXEl2oefGmzbCWhB1P2TDSkLGKTXv7cbMci2JfPr_DBmXwPAMxxMjhGBhv4EdQNvbMGhBlnx7h-erg6O08migRXPIYmELb5wUFmg6bOrGAX2C9StpVUfMyKo3Fs23klxgagegJKYQAESOX5eCsxjjDYg" />
+                <img alt="Maranta Pavão" class="plant-img" src="../assets/img/Maranta Pavão.jpeg" />
                 <span class="badge position-absolute top-0 start-0 m-3 px-3 py-1 rounded-pill fw-bold"
                   style="background-color: var(--fu-secondary-container); color: var(--fu-on-secondary-container);">
                   Pet-Safe
@@ -397,25 +283,11 @@
                 </button>
               </div>
               <div class="card-body p-3 d-flex flex-column justify-content-between">
-                <div>
+                <div class="mb-3">
                   <span class="small fst-italic text-fu-muted d-block">Calathea makoyana</span>
-                  <h3 class="fs-5 fw-bold text-fu-primary mt-1 mb-2 font-playfair">Maranta Pavão</h3>
-                  <div class="row g-1 text-center bg-fu-surface-container rounded-3 py-2 small mb-3 text-fu-muted">
-                    <div class="col-4">
-                      <i class="bi bi-shield-check text-fu-secondary d-block"></i>
-                      <span style="font-size: 10px;">Segura</span>
-                    </div>
-                    <div class="col-4">
-                      <i class="bi bi-droplet text-fu-secondary d-block"></i>
-                      <span style="font-size: 10px;">2x/semana</span>
-                    </div>
-                    <div class="col-4">
-                      <i class="bi bi-arrows-vertical text-fu-secondary d-block"></i>
-                      <span style="font-size: 10px;">35cm</span>
-                    </div>
-                  </div>
+                  <h3 class="fs-5 fw-bold text-fu-primary mt-1 mb-0 font-playfair">Maranta Pavão</h3>
                 </div>
-                <div class="d-flex align-items-center justify-content-between pt-1 border-top border-light-subtle">
+                <div class="d-flex align-items-center justify-content-between pt-2 border-top border-light-subtle">
                   <div>
                     <span class="d-block text-fu-muted" style="font-size: 11px;">Valor unitário</span>
                     <span class="fw-bold fs-5 text-fu-primary">R$ 96,00</span>
@@ -507,7 +379,7 @@
             <div class="col-lg-5">
               <div class="rounded-4 overflow-hidden shadow-lg mx-auto" style="aspect-ratio: 1/1; max-width: 440px;">
                 <img alt="Kit Iniciante Verde" class="w-100 h-100 object-fit-cover"
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuADwA-k9jHtNkbWEmoIpknGDEWy2kBBzrhjIm-eyQbJUgAY3gP0xDT6GEpq8koPgoltqLnBwEXqGHdM8odFX6vAC9hkdF6E8DVUqK-VTIHr_QhpjXssGDHoAx3oqTO8xTbprHGgbPC4iumzv6B9Auqk6AX1BcUYibG7mOPBgbw26Rer8HNw39W1sccCGyfKR-LyewfzPlGnFEqTeQAxC9IKN-pdem3Rf9HEA8QhSIq9PWtp_Y8PMvbsiA" />
+                  src="../assets/img/Kit Iniciante.jpeg" />
               </div>
             </div>
           </div>
@@ -643,61 +515,15 @@
       <button aria-label="Fechar" class="btn-close" data-bs-dismiss="offcanvas" type="button"></button>
     </div>
     <div class="offcanvas-body d-flex flex-column justify-content-between">
+
       <div>
-        <div class="p-2 mb-3 rounded-3 small d-flex align-items-center gap-2 fw-semibold"
-          style="background-color: var(--fu-secondary-container); color: var(--fu-on-secondary-container);">
-          <i class="bi bi-truck"></i>
-          <span>Parabéns! Você ganhou Frete Grátis Botânico</span>
-        </div>
-        <div class="d-flex flex-column gap-3">
-          <!-- Item 1 -->
-          <div class="d-flex gap-3 p-2 rounded-3 bg-fu-surface-low align-items-center">
-            <img alt="Monstera" class="rounded-2 object-fit-cover"
-              src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXkoWR8zeDjyMmibsCLkC2-4Ye5RgiRBvLaDUEFXiUiOgRKRv4rOU7ZzHgD9kg_G4F_ixr4bo8pfok_Cs7I_DGxXkL-Qwr-5iD33Ys6W4blzGcYDz5AfVBTNWS7ZpWgJVSA0QsotfKuqUVASsB-CdBkd8GZFGt5IhynVM7FVkc5G6okfKciacntuWprqH7ACx4nUVwrq9L7fizlB2_ZvTlskFmKOlvVF9Ku0uCUwSc_OTVlJ7s8QXRJw"
-              style="width: 64px; height: 64px;" />
-            <div class="flex-grow-1">
-              <div class="fw-semibold text-fu-primary">Monstera Deliciosa</div>
-              <div class="small text-fu-muted">Vaso Terracota (M)</div>
-              <div class="d-flex justify-content-between align-items-center mt-1">
-                <span class="fw-bold text-fu-primary small">R$ 139,00</span>
-                <span class="small text-fu-muted">Qtd: 1</span>
-              </div>
-            </div>
-          </div>
-          <!-- Item 2 -->
-          <div class="d-flex gap-3 p-2 rounded-3 bg-fu-surface-low align-items-center">
-            <img alt="Ficus Bambino" class="rounded-2 object-fit-cover"
-              src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlqB7IntDZD6mmVUlEUM6pLafrbkh9jpp8xAzifLe5p5YuKAb498BqouYhJuFxz43B5Z2wqMDPq1iA8pHQUjn47FHZ6-x4piWBPBMpEOVn8iMzrIUUbELW8aV5Jik_gJWpPRfmffHntP0rAigHkAhgv5fHJoOzO8hSpowfR60rIamdO0Lcm66D-W_m5qZ3wH_u5VHRJdNpZUHlS2Go8FfclNdyH9X1R6jUziV5tXVUkhTJ0VV6dklXjQ"
-              style="width: 64px; height: 64px;" />
-            <div class="flex-grow-1">
-              <div class="fw-semibold text-fu-primary">Figueira-Lira 'Bambino'</div>
-              <div class="small text-fu-muted">Vaso Argila Clara</div>
-              <div class="d-flex justify-content-between align-items-center mt-1">
-                <span class="fw-bold text-fu-primary small">R$ 89,90</span>
-                <span class="small text-fu-muted">Qtd: 1</span>
-              </div>
-            </div>
-          </div>
-          <!-- Item 3 -->
-          <div class="d-flex gap-3 p-2 rounded-3 bg-fu-surface-low align-items-center">
-            <img alt="Borrifador Latão" class="rounded-2 object-fit-cover"
-              src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGmVl30V9XAOzht1kC3jnzD6Oq1yNg4w9Dd4mJSgXvmzG4nScPMrLGJLbJerr9vgNDZOAkYS7EC7cag12YCy2Wzat1SANsYYBRiQS4nqTRT_xoi3EWtR3PiEAOHmscKWdv7S6CgwIvk1HIAlCTI1D0s5bnKmWu9tnhAz0zvkXuF1UVqU_rj8GHYYDnf8vV9QlxvXOi8VOdaaEmsXpqNYSXdp_sTXE1HXhb_RHgwEPWY3TvFb_oj_0ZGg"
-              style="width: 64px; height: 64px;" />
-            <div class="flex-grow-1">
-              <div class="fw-semibold text-fu-primary">Borrifador Latão Vintage</div>
-              <div class="small text-fu-muted">Acessórios de Cuidado</div>
-              <div class="d-flex justify-content-between align-items-center mt-1">
-                <span class="fw-bold text-fu-primary small">R$ 55,00</span>
-                <span class="small text-fu-muted">Qtd: 1</span>
-              </div>
-            </div>
-          </div>
-        </div>
+        <!-- Aqui dentro ficam os itens -->
       </div>
+
       <div class="pt-3 border-top mt-4">
         <div class="d-flex justify-content-between text-fu-muted small mb-1">
           <span>Subtotal</span>
-          <span class="fw-semibold text-fu-primary">R$ 283,90</span>
+          <span class="fw-semibold text-fu-primary">R$ -----</span>
         </div>
         <div class="d-flex justify-content-between text-fu-muted small mb-2">
           <span>Frete</span>
@@ -705,7 +531,7 @@
         </div>
         <div class="d-flex justify-content-between fs-5 font-playfair fw-bold text-fu-primary mb-3">
           <span>Total</span>
-          <span>R$ 283,90</span>
+          <span>R$ -----</span>
         </div>
         <button class="btn btn-botanic-primary w-100 py-3 d-flex align-items-center justify-content-center gap-2"
           onclick="alert('Redirecionando para checkout seguro com criptografia de 256 bits...')">
@@ -793,7 +619,7 @@
   <!-- Bootstrap 5.3.3 Bundle JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <!-- Script Customizado da Página -->
-  <script src="home.js"></script>
+  <script src="../assets/js/home.js"></script>
 </body>
 
 </html>

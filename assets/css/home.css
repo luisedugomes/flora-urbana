@@ -36,16 +36,6 @@
       text-decoration: none;
     }
 
-    /* Top Announcement Bar */
-    .announcement-bar {
-      background-color: var(--fu-primary-container);
-      color: #ffffff;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      padding: 6px 1.5rem;
-    }
-
     /* Header Styling */
     .site-header {
       background-color: rgba(241, 252, 243, 0.92);
@@ -54,11 +44,80 @@
       transition: all 0.3s ease;
     }
 
+    .site-header nav a {
+      font-size: 0.875rem;
+      transition: color 0.2s ease;
+    }
+
+    .site-header nav a:hover {
+      color: var(--fu-primary) !important;
+    }
+
+    /* Botões da navbar em telas menores (SM e Mobile): estilo verde escuro com letras brancas (estilo Sacola) */
+    .mobile-nav-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.5rem;
+      width: 100%;
+    }
+
+    .btn-sm-nav {
+      background-color: var(--fu-primary-container);
+      color: #ffffff !important;
+      border: none;
+      border-radius: 0.5rem;
+      width: 100%;
+      height: 44px;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+      text-decoration: none;
+      box-shadow: 0 2px 8px rgba(26, 56, 38, 0.15);
+    }
+
+    .btn-sm-nav i {
+      color: #ffffff !important;
+    }
+
+    .btn-sm-nav:hover,
+    .btn-sm-nav:active,
+    .btn-sm-nav:focus-visible {
+      background-color: var(--fu-secondary);
+      color: #ffffff !important;
+      transform: translateY(-1px);
+    }
+
+
+    /* Barra de busca responsiva: compacta em tablets e ampla em desktops */
+    .header-search {
+      max-width: 160px;
+      min-width: 110px;
+      transition: max-width 0.3s ease;
+    }
+
+    @media (min-width: 992px) {
+      .header-search {
+        max-width: 280px;
+      }
+
+      .site-header nav a {
+        font-size: 0.9375rem;
+      }
+    }
+
+    @media (min-width: 1200px) {
+      .header-search {
+        max-width: 380px;
+      }
+    }
+
     .search-input {
       background-color: #ffffff;
       border: 1px solid transparent;
       border-radius: 0.5rem;
-      padding-left: 2.5rem;
+      padding-left: 2.25rem;
       font-size: 0.875rem;
       box-shadow: 0 2px 8px rgba(26,56,38,0.04);
     }
@@ -68,35 +127,12 @@
       box-shadow: 0 0 0 0.25rem rgba(196, 233, 203, 0.5);
     }
 
-    .badge-cart {
-      background-color: var(--fu-tertiary-fixed);
-      color: var(--fu-on-tertiary-fixed);
-      font-size: 11px;
-      font-weight: 700;
-      border-radius: 9999px;
-      padding: 0.15rem 0.45rem;
-    }
-
     /* Hero section */
     .hero-section {
       background: linear-gradient(180deg, var(--fu-surface-low) 0%, var(--fu-surface) 60%, var(--fu-surface-lowest) 100%);
       padding-top: 4.5rem;
       padding-bottom: 5.5rem;
       position: relative;
-    }
-
-    .pill-tag {
-      background-color: var(--fu-secondary-container);
-      color: var(--fu-on-secondary-container);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      border-radius: 9999px;
-      padding: 0.35rem 0.85rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
     }
 
     .hero-title {
@@ -129,65 +165,22 @@
       transform: translateY(-1px);
     }
 
-    .btn-botanic-secondary {
-      background-color: var(--fu-surface-container);
-      color: var(--fu-primary);
-      font-weight: 600;
-      border-radius: 0.5rem;
-      padding: 0.85rem 1.5rem;
-      border: none;
-      transition: all 0.2s ease;
-    }
-    .btn-botanic-secondary:hover {
-      background-color: var(--fu-surface-high);
-      color: var(--fu-primary);
-    }
-
-    /* Category Cards */
-    .category-card {
-      background-color: #ffffff;
-      border-radius: 1rem;
-      padding: 1.5rem 1rem;
-      text-align: center;
-      transition: all 0.3s ease;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-      text-decoration: none;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    .category-card:hover {
-      background-color: var(--fu-surface-low);
-      transform: translateY(-4px);
-      box-shadow: 0 10px 25px -5px rgba(26,56,38,0.08);
-    }
-    .category-img {
-      width: 100px;
-      height: 100px;
-      border-radius: 50%;
-      object-fit: cover;
-      transition: transform 0.3s ease;
-    }
-    .category-card:hover .category-img {
-      transform: scale(1.06);
-    }
-
     /* Plant Product Cards */
     .plant-card {
       background-color: #ffffff;
       border-radius: 1rem;
       overflow: hidden;
-      border: none;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+      border: 1px solid rgba(26, 56, 38, 0.06);
+      box-shadow: 0 2px 8px rgba(26, 56, 38, 0.04);
       transition: all 0.35s ease;
     }
     .plant-card:hover {
-      box-shadow: 0 14px 28px rgba(26,56,38,0.09);
+      box-shadow: 0 14px 28px rgba(26, 56, 38, 0.09);
       transform: translateY(-4px);
     }
     .plant-img-wrapper {
       position: relative;
-      aspect-ratio: 3/4;
+      aspect-ratio: 1/1;
       overflow: hidden;
       background-color: var(--fu-surface-container);
     }
