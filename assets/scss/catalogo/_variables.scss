@@ -1,0 +1,83 @@
+// Customização de Cores do Bootstrap
+$primary: #032212;
+$secondary: #45664e;
+
+// Breakpoints Oficiais do Bootstrap 5.3
+$bp-min: 320px; // Mobile mínimo auditado
+$bp-sm: 576px;
+$bp-md: 768px;
+$bp-lg: 992px;
+$bp-xl: 1200px;
+$bp-xxl: 1400px;
+
+$grid-breakpoints: (
+    xs: 0,
+    sm: $bp-sm,
+    md: $bp-md,
+    lg: $bp-lg,
+    xl: $bp-xl,
+    xxl: $bp-xxl
+);
+
+$container-max-widths: (
+    sm: 540px,
+    md: 720px,
+    lg: 960px,
+    xl: 1140px,
+    xxl: 1320px
+);
+
+// Mixin Padronizado de Media Queries (Bootstrap 5.3)
+@mixin respond-up($breakpoint) {
+    @if $breakpoint == sm {
+        @media (min-width: $bp-sm) { @content; }
+    } @else if $breakpoint == md {
+        @media (min-width: $bp-md) { @content; }
+    } @else if $breakpoint == lg {
+        @media (min-width: $bp-lg) { @content; }
+    } @else if $breakpoint == xl {
+        @media (min-width: $bp-xl) { @content; }
+    } @else if $breakpoint == xxl {
+        @media (min-width: $bp-xxl) { @content; }
+    }
+}
+
+// Variáveis Sass da Flora Urbana (Catálogo)
+$primary-container: #1a3826;
+$tertiary-container: #5d1c06;
+$surface: #f1fcf3;
+$surface-container-low: #ebf7ed;
+$surface-container: #e5f1e7;
+$surface-container-high: #e0ebe2;
+$surface-container-highest: #dae5dc;
+$on-surface: #141e18;
+$on-surface-variant: #424843;
+$font-display: 'Playfair Display', serif;
+$font-body: 'Plus Jakarta Sans', sans-serif;
+
+// Tokens CSS Custom Properties em uso
+:root {
+    --primary: #{$primary};
+    --primary-container: #{$primary-container};
+    --secondary: #{$secondary};
+    --secondary-container: #c4e9cb;
+    --tertiary-container: #{$tertiary-container};
+    --surface: #{$surface};
+    --surface-container-low: #{$surface-container-low};
+    --surface-container: #{$surface-container};
+    --surface-container-high: #{$surface-container-high};
+    --surface-container-highest: #{$surface-container-highest};
+    --on-surface: #{$on-surface};
+    --on-surface-variant: #{$on-surface-variant};
+    --font-display: #{$font-display};
+    --font-body: #{$font-body};
+
+    // Tokens compartilhados com o cabeçalho/modal
+    --fu-primary: #{$primary};
+    --fu-primary-container: #{$primary-container};
+    --fu-secondary: #{$secondary};
+    --fu-secondary-container: #c4e9cb;
+    --fu-surface-low: #{$surface-container-low};
+    --fu-surface-container: #{$surface-container};
+    --fu-on-surface-variant: #{$on-surface-variant};
+}

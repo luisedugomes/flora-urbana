@@ -1,0 +1,327 @@
+// Hero Section
+.hero-section {
+    background: linear-gradient(180deg, var(--fu-surface-low) 0%, var(--fu-surface) 60%, var(--fu-surface-lowest) 100%);
+    padding-top: 2.5rem;
+    padding-bottom: 3rem;
+    position: relative;
+
+    @include respond-up(lg) {
+        padding-top: 4.5rem;
+        padding-bottom: 5.5rem;
+    }
+}
+
+.hero-title {
+    font-size: 1.875rem;
+    line-height: 1.15;
+    font-weight: 600;
+    color: var(--fu-primary);
+    letter-spacing: -0.02em;
+
+    @include respond-up(sm) {
+        font-size: 2.375rem;
+    }
+
+    @include respond-up(lg) {
+        font-size: 3.5rem;
+    }
+}
+
+// Botão Principal
+.btn-botanic-primary {
+    background-color: var(--fu-primary-container);
+    color: #ffffff;
+    font-weight: 600;
+    border-radius: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    border: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(26, 56, 38, 0.15);
+
+    @include respond-up(sm) {
+        padding: 0.85rem 1.75rem;
+    }
+
+    &:hover,
+    &:focus-visible {
+        background-color: var(--fu-secondary);
+        color: #ffffff;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(26, 56, 38, 0.24);
+    }
+
+    &:active {
+        transform: translateY(0);
+    }
+}
+
+// Cards de Produtos (grade 2x2 compacta no mobile, ampla em sm+)
+.plant-card {
+    background-color: #ffffff;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    border: 1px solid rgba(26, 56, 38, 0.06);
+    box-shadow: 0 2px 8px rgba(26, 56, 38, 0.04);
+    transition: all 0.35s ease;
+
+    @include respond-up(sm) {
+        border-radius: 1rem;
+    }
+
+    &:hover {
+        box-shadow: 0 14px 28px rgba(26, 56, 38, 0.09);
+        transform: translateY(-4px);
+
+        .plant-img {
+            transform: scale(1.05);
+        }
+    }
+}
+
+.plant-img-wrapper {
+    position: relative;
+    aspect-ratio: 1 / 0.88;
+    overflow: hidden;
+    background-color: var(--fu-surface-container);
+
+    @include respond-up(sm) {
+        aspect-ratio: 1 / 1;
+    }
+}
+
+.plant-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.plant-badge {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    font-size: 0.625rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 50rem;
+    font-weight: 700;
+    line-height: 1.2;
+
+    @include respond-up(sm) {
+        top: 0.75rem;
+        left: 0.75rem;
+        font-size: 0.75rem;
+        padding: 0.35rem 0.75rem;
+    }
+}
+
+.wishlist-btn {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    width: 28px;
+    height: 28px;
+    font-size: 0.8rem;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(4px);
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--fu-on-surface-variant);
+    transition: all 0.2s;
+
+    @include respond-up(sm) {
+        top: 0.75rem;
+        right: 0.75rem;
+        width: 38px;
+        height: 38px;
+        font-size: 1rem;
+    }
+
+    &:hover,
+    &.active {
+        color: #ba1a1a;
+        background: #ffffff;
+        transform: scale(1.1);
+        box-shadow: 0 4px 12px rgba(186, 26, 26, 0.18);
+    }
+}
+
+.card-scientific {
+    font-size: 0.6875rem;
+
+    @include respond-up(sm) {
+        font-size: 0.875rem;
+    }
+}
+
+.card-plant-title {
+    font-size: 0.9375rem;
+    line-height: 1.25;
+    overflow-wrap: break-word;
+
+    @include respond-up(sm) {
+        font-size: 1.25rem;
+    }
+}
+
+.card-price-note {
+    font-size: 10px;
+    line-height: 1.2;
+
+    @include respond-up(sm) {
+        font-size: 11px;
+    }
+}
+
+.card-plant-price {
+    font-size: 0.95rem;
+
+    @include respond-up(sm) {
+        font-size: 1.25rem;
+    }
+}
+
+.btn-card-cart {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.45rem;
+
+    i {
+        font-size: 0.95rem;
+    }
+
+    @include respond-up(sm) {
+        width: auto;
+        height: auto;
+        padding: 0.5rem 0.75rem;
+        border-radius: 0.5rem;
+
+        i {
+            font-size: 1.25rem;
+        }
+    }
+}
+
+// Kit Banner
+.kit-banner {
+    background-color: var(--fu-primary-container);
+    color: #ffffff;
+    border-radius: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(3, 34, 18, 0.25);
+}
+
+.btn-kit-cta {
+    background-color: var(--fu-tertiary-fixed);
+    color: var(--fu-on-tertiary-fixed);
+    border: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+
+    &:hover,
+    &:focus-visible {
+        background-color: var(--fu-tertiary-fixed-dim);
+        color: var(--fu-on-tertiary-fixed);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    &:active {
+        transform: translateY(0);
+    }
+}
+
+// Feature Pillars
+.pillar-card {
+    background-color: var(--fu-surface-low);
+    border-radius: 1rem;
+    padding: 1.5rem 1.25rem;
+    height: 100%;
+
+    @include respond-up(sm) {
+        padding: 2rem 1.75rem;
+    }
+}
+
+.pillar-icon-box {
+    width: 54px;
+    height: 54px;
+    border-radius: 1rem;
+    background-color: var(--fu-secondary-container);
+    color: var(--fu-on-secondary-container);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+// Offcanvas & Modal
+.offcanvas-cart {
+    background-color: #ffffff;
+    max-width: min(440px, 100vw);
+    width: 100%;
+}
+
+.btn-continue-link {
+    border-radius: 0.5rem;
+    transition: all 0.2s ease;
+
+    &:hover,
+    &:focus-visible {
+        background-color: var(--fu-surface-container);
+        color: var(--fu-primary) !important;
+    }
+}
+
+.auth-modal-dialog {
+    max-width: 420px;
+}
+
+#authTab .btn {
+    border-radius: 0.5rem;
+    transition: all 0.2s ease;
+
+    &:hover:not(.active) {
+        background-color: var(--fu-surface-container);
+        color: var(--fu-primary);
+    }
+
+    &.active {
+        background-color: rgba(196, 233, 203, 0.45);
+        color: var(--fu-primary);
+    }
+}
+
+.social-icon-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    color: var(--fu-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.25s ease;
+
+    &:hover,
+    &:focus-visible {
+        background-color: var(--fu-secondary);
+        color: #ffffff;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(26, 56, 38, 0.16);
+
+        i {
+            color: #ffffff !important;
+        }
+    }
+}

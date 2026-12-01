@@ -1,0 +1,72 @@
+html,
+body {
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+body {
+    min-width: $bp-min;
+    background-color: var(--fu-surface);
+    color: var(--fu-on-surface);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    margin: 0;
+    padding: 0 0 5.25rem;
+
+    @include respond-up(md) {
+        padding-bottom: 0;
+    }
+}
+
+img,
+svg {
+    max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+.font-playfair {
+    font-family: 'Playfair Display', serif;
+}
+
+a {
+    text-decoration: none;
+}
+
+button,
+.btn {
+    transition: all 0.25s ease;
+}
+
+.btn-close {
+    transition: transform 0.2s ease, opacity 0.2s ease;
+
+    &:hover {
+        transform: scale(1.12);
+    }
+}
+
+// Utilitários de Texto e Fundo
+.text-fu-primary {
+    color: var(--fu-primary);
+}
+
+.text-fu-secondary {
+    color: var(--fu-secondary);
+}
+
+.text-fu-muted {
+    color: var(--fu-on-surface-variant);
+}
+
+.bg-fu-surface {
+    background-color: var(--fu-surface);
+}
+
+.bg-fu-surface-low {
+    background-color: var(--fu-surface-low);
+}
+
+.bg-fu-surface-container {
+    background-color: var(--fu-surface-container);
+}

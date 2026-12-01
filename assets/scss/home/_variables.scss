@@ -1,0 +1,63 @@
+// Customização de Cores do Bootstrap
+$primary: #032212;
+$secondary: #45664e;
+
+// Breakpoints Oficiais do Bootstrap 5.3
+$bp-min: 320px; // Mobile mínimo auditado
+$bp-sm: 576px;
+$bp-md: 768px;
+$bp-lg: 992px;
+$bp-xl: 1200px;
+$bp-xxl: 1400px;
+
+$grid-breakpoints: (
+    xs: 0,
+    sm: $bp-sm,
+    md: $bp-md,
+    lg: $bp-lg,
+    xl: $bp-xl,
+    xxl: $bp-xxl
+);
+
+$container-max-widths: (
+    sm: 540px,
+    md: 720px,
+    lg: 960px,
+    xl: 1140px,
+    xxl: 1320px
+);
+
+// Mixin Padronizado de Media Queries (Bootstrap 5.3)
+@mixin respond-up($breakpoint) {
+    @if $breakpoint == sm {
+        @media (min-width: $bp-sm) { @content; }
+    } @else if $breakpoint == md {
+        @media (min-width: $bp-md) { @content; }
+    } @else if $breakpoint == lg {
+        @media (min-width: $bp-lg) { @content; }
+    } @else if $breakpoint == xl {
+        @media (min-width: $bp-xl) { @content; }
+    } @else if $breakpoint == xxl {
+        @media (min-width: $bp-xxl) { @content; }
+    }
+}
+
+// Tokens da Flora Urbana em uso
+:root {
+    --fu-primary: #032212;
+    --fu-primary-container: #1a3826;
+    --fu-secondary: #45664e;
+    --fu-secondary-container: #c4e9cb;
+    --fu-on-secondary-container: #496a52;
+    --fu-surface: #f1fcf3;
+    --fu-surface-low: #ebf7ed;
+    --fu-surface-container: #e5f1e7;
+    --fu-surface-high: #e0ebe2;
+    --fu-surface-highest: #dae5dc;
+    --fu-surface-lowest: #ffffff;
+    --fu-on-surface: #141e18;
+    --fu-on-surface-variant: #424843;
+    --fu-tertiary-fixed: #ffdbd0;
+    --fu-tertiary-fixed-dim: #ffb59f;
+    --fu-on-tertiary-fixed: #3a0a00;
+}

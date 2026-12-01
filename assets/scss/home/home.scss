@@ -1,0 +1,10 @@
+// 1. Variáveis (devem vir antes do Bootstrap)
+@import "variables";
+
+// 2. Bootstrap
+@import "../../../node_modules/bootstrap/scss/bootstrap.scss";
+
+// 3. Estilos customizados do projeto
+@import "base";
+@import "header";
+@import "components";

@@ -1,0 +1,81 @@
+// 1. Variáveis e Mixins (devem vir antes do Bootstrap)
+@import "variables";
+
+// 2. Bootstrap
+@import "../../../node_modules/bootstrap/scss/bootstrap.scss";
+
+// 3. Estilos globais, travas de viewport (320px+) e utilitários base
+html,
+body {
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+body {
+    min-width: $bp-min;
+    font-family: var(--font-body);
+    background-color: var(--surface);
+    color: var(--on-surface);
+    padding-bottom: 5.25rem;
+
+    @include respond-up(md) {
+        padding-bottom: 0;
+    }
+}
+
+img,
+svg {
+    max-width: 100%;
+}
+
+.font-headline,
+.font-playfair {
+    font-family: var(--font-display);
+}
+
+a {
+    text-decoration: none;
+}
+
+button,
+.btn {
+    transition: all 0.25s ease;
+}
+
+.btn-close {
+    transition: transform 0.2s ease, opacity 0.2s ease;
+
+    &:hover {
+        transform: scale(1.12);
+    }
+}
+
+.text-fu-primary {
+    color: var(--fu-primary);
+}
+
+.text-fu-secondary {
+    color: var(--fu-secondary);
+}
+
+.text-fu-muted {
+    color: var(--fu-on-surface-variant);
+}
+
+.bg-fu-surface-low {
+    background-color: var(--fu-surface-low);
+}
+
+.bg-fu-surface-container {
+    background-color: var(--fu-surface-container);
+}
+
+.text-xs {
+    font-size: 11px;
+}
+
+// 4. Módulos da página de Catálogo
+@import "header";
+@import "hero";
+@import "cards-filter";
+@import "footer";

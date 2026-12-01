@@ -11,7 +11,6 @@
       --fu-surface-low: #ebf7ed;
       --fu-surface-container: #e5f1e7;
       --fu-surface-high: #e0ebe2;
-      --fu-surface-highest: #dae5dc;
       --fu-surface-lowest: #ffffff;
       --fu-on-surface: #141e18;
       --fu-on-surface-variant: #424843;
@@ -69,7 +68,7 @@
       top: 50%;
       transform: translateY(-50%);
       color: var(--fu-secondary);
-      pointer-events-none;
+      pointer-events: none;
     }
 
     .bag-btn {
@@ -164,6 +163,10 @@
       border-radius: 0.5rem;
       transition: all 0.2s ease;
     }
+    .custom-tab-btn:not(.active):hover {
+      background-color: var(--fu-surface-high);
+      color: var(--fu-primary);
+    }
     .custom-tab-btn.active {
       background-color: var(--fu-surface-lowest);
       color: var(--fu-primary);
@@ -251,4 +254,15 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      transition: all 0.2s ease;
+    }
+    .fav-btn-heart:hover {
+      background: #ffffff;
+      color: #ba1a1a;
+      transform: scale(1.1);
+      box-shadow: 0 4px 12px rgba(186, 26, 26, 0.18);
+    }
+
+    button {
+      transition: all 0.25s ease;
     }

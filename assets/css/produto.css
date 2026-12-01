@@ -1,207 +1,217 @@
 :root {
-      --primary: #1a3826;
-      --primary-hover: #12281b;
-      --secondary: #45664e;
-      --surface-bg: #f1fcf3;
-      --surface-card: #ffffff;
-      --surface-subtle: #ebf7ed;
-      --border-color: #dae5dc;
-      --text-main: #141e18;
-      --text-muted: #536056;
-      --terracota: #c85a32;
-    }
+  --primary: #1a3826;
+  --primary-hover: #12281b;
+  --secondary: #45664e;
+  --surface-bg: #f1fcf3;
+  --surface-subtle: #ebf7ed;
+  --border-color: #dae5dc;
+  --text-main: #141e18;
+  --text-muted: #536056;
+  --terracota: #c85a32;
+}
 
-    body {
-      background-color: var(--surface-bg);
-      color: var(--text-main);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      margin: 0;
-      padding: 0;
-    }
+body {
+  background-color: var(--surface-bg);
+  color: var(--text-main);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  margin: 0;
+  padding: 0;
+}
 
-    .font-serif {
-      font-family: 'Playfair Display', Georgia, serif;
-    }
+.font-serif {
+  font-family: 'Playfair Display', Georgia, serif;
+}
 
-    /* Barra Superior */
-    .top-announcement {
-      background-color: var(--primary);
-      color: #ffffff;
-      font-size: 0.75rem;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      font-weight: 600;
-    }
+/* Barra Superior */
+.top-announcement {
+  background-color: var(--primary);
+  color: #ffffff;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
 
-    /* Navbar */
-    .navbar-flora {
-      background-color: rgba(241, 252, 243, 0.98);
-      border-bottom: 1px solid var(--border-color);
-    }
-    .brand-title {
-      font-family: 'Playfair Display', serif;
-      font-weight: 700;
-      font-size: 1.45rem;
-      color: var(--primary);
-      text-decoration: none;
-    }
-    .nav-flora-link {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-weight: 500;
-      font-size: 0.9rem;
-      padding: 0.25rem 0.5rem;
-      transition: color 0.2s ease;
-    }
-    .nav-flora-link:hover, .nav-flora-link.active {
-      color: var(--primary);
-      font-weight: 700;
-    }
+/* Navbar */
+.navbar-flora {
+  background-color: rgba(241, 252, 243, 0.98);
+  border-bottom: 1px solid var(--border-color);
+}
 
-    .btn-sacola-flora {
-      background-color: var(--primary);
-      color: #ffffff;
-      border-radius: 50rem;
-      padding: 0.45rem 1.15rem;
-      font-size: 0.85rem;
-      font-weight: 600;
-      border: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      transition: all 0.2s ease;
-    }
-    .btn-sacola-flora:hover {
-      background-color: var(--primary-hover);
-      color: #ffffff;
-    }
+.brand-title {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 1.45rem;
+  color: var(--primary);
+  text-decoration: none;
+}
 
-    /* Galeria de Fotos */
-    .product-hero-image {
-      position: relative;
-      border-radius: 1rem;
-      overflow: hidden;
-      aspect-ratio: 4/5;
-      background-color: #e3ede5;
-    }
-    .product-hero-image img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
+.nav-flora-link {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.9rem;
+  padding: 0.25rem 0.5rem;
+  transition: color 0.2s ease;
+}
 
-    .badge-floating {
-      background: rgba(26, 56, 38, 0.88);
-      color: #ffffff;
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      border-radius: 50rem;
-      padding: 0.35rem 0.85rem;
-      backdrop-filter: blur(4px);
-    }
-    .badge-floating-white {
-      background: rgba(255, 255, 255, 0.92);
-      color: var(--primary);
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      border-radius: 50rem;
-      padding: 0.35rem 0.85rem;
-      backdrop-filter: blur(4px);
-    }
+.nav-flora-link:hover,
+.nav-flora-link.active {
+  color: var(--primary);
+  font-weight: 700;
+}
 
-    .thumb-flora {
-      aspect-ratio: 1;
-      border-radius: 0.5rem;
-      overflow: hidden;
-      border: 2px solid transparent;
-      padding: 0;
-      background: none;
-      cursor: pointer;
-      opacity: 0.75;
-      transition: all 0.2s ease;
-    }
-    .thumb-flora.active, .thumb-flora:hover {
-      opacity: 1;
-      border-color: var(--primary);
-    }
-    .thumb-flora img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
+.btn-sacola-flora {
+  background-color: var(--primary);
+  color: #ffffff;
+  border-radius: 50rem;
+  padding: 0.45rem 1.15rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: all 0.2s ease;
+}
 
-    /* Cards de Acabamento */
-    .pot-card {
-      border: 2px solid var(--border-color);
-      border-radius: 0.75rem;
-      background-color: #ffffff;
-      padding: 0.75rem 1rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      transition: all 0.2s ease;
-    }
-    .pot-card.active {
-      border-color: var(--primary);
-      box-shadow: 0 4px 12px rgba(26, 56, 38, 0.08);
-    }
+.btn-sacola-flora:hover {
+  background-color: var(--primary-hover);
+  color: #ffffff;
+}
 
-    /* Botões de Ação */
-    .btn-add-flora {
-      background-color: var(--primary);
-      color: #ffffff;
-      border-radius: 50rem;
-      padding: 0.85rem 1.5rem;
-      font-weight: 600;
-      border: none;
-      transition: all 0.2s ease;
-    }
-    .btn-add-flora:hover {
-      background-color: var(--primary-hover);
-      color: #ffffff;
-      transform: translateY(-1px);
-    }
+/* Galeria de Fotos */
+.product-hero-image {
+  position: relative;
+  border-radius: 1rem;
+  overflow: hidden;
+  aspect-ratio: 4/5;
+  background-color: #e3ede5;
+}
 
-    .btn-buy-flora {
-      background-color: #ffffff;
-      color: var(--primary);
-      border: 2px solid var(--primary);
-      border-radius: 50rem;
-      padding: 0.85rem 1.5rem;
-      font-weight: 700;
-      transition: all 0.2s ease;
-    }
-    .btn-buy-flora:hover {
-      background-color: var(--surface-subtle);
-      color: var(--primary-hover);
-    }
+.product-hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 
-    /* Accordion Custom */
-    .accordion-flora .accordion-item {
-      background-color: #ffffff;
-      border: 1px solid var(--border-color);
-      border-radius: 0.75rem !important;
-      margin-bottom: 0.75rem;
-      overflow: hidden;
-    }
-    .accordion-flora .accordion-button {
-      background-color: #ffffff;
-      color: var(--primary);
-      font-weight: 600;
-      box-shadow: none !important;
-      padding: 1.15rem 1.25rem;
-    }
-    .accordion-flora .accordion-button:not(.collapsed) {
-      background-color: var(--surface-subtle);
-      color: var(--primary);
-    }
+.badge-floating {
+  background: rgba(26, 56, 38, 0.88);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  border-radius: 50rem;
+  padding: 0.35rem 0.85rem;
+  backdrop-filter: blur(4px);
+}
 
-    /* Rodapé Invertido */
-    footer {
-      background-color: #ebf7ed;
-      color: var(--text-muted);
-      border-top: 1px solid var(--border-color);
-    }
+.badge-floating-white {
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--primary);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  border-radius: 50rem;
+  padding: 0.35rem 0.85rem;
+  backdrop-filter: blur(4px);
+}
+
+.thumb-flora {
+  aspect-ratio: 1;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  border: 2px solid transparent;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  opacity: 0.75;
+  transition: all 0.2s ease;
+}
+
+.thumb-flora.active,
+.thumb-flora:hover {
+  opacity: 1;
+  border-color: var(--primary);
+}
+
+.thumb-flora img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Cards de Acabamento */
+.pot-card {
+  border: 2px solid var(--border-color);
+  border-radius: 0.75rem;
+  background-color: #ffffff;
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.2s ease;
+}
+
+.pot-card:hover {
+  border-color: var(--secondary);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(26, 56, 38, 0.08);
+}
+
+.pot-card.active {
+  border-color: var(--primary);
+  box-shadow: 0 4px 12px rgba(26, 56, 38, 0.08);
+}
+
+button,
+.btn {
+  transition: all 0.25s ease;
+}
+
+/* Botões de Ação */
+.btn-add-flora {
+  background-color: var(--primary);
+  color: #ffffff;
+  border-radius: 50rem;
+  padding: 0.85rem 1.5rem;
+  font-weight: 600;
+  border: none;
+  transition: all 0.2s ease;
+}
+
+.btn-add-flora:hover {
+  background-color: var(--primary-hover);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* Accordion Custom */
+.accordion-flora .accordion-item {
+  background-color: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: 0.75rem !important;
+  margin-bottom: 0.75rem;
+  overflow: hidden;
+}
+
+.accordion-flora .accordion-button {
+  background-color: #ffffff;
+  color: var(--primary);
+  font-weight: 600;
+  box-shadow: none !important;
+  padding: 1.15rem 1.25rem;
+}
+
+.accordion-flora .accordion-button:not(.collapsed) {
+  background-color: var(--surface-subtle);
+  color: var(--primary);
+}
+
+/* Rodapé Invertido */
+footer {
+  background-color: #ebf7ed;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border-color);
+}

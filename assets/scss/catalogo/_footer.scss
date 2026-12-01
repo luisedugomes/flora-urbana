@@ -1,0 +1,35 @@
+// Rodapé
+.footer-custom {
+    background-color: var(--surface-container-low);
+    color: var(--on-surface-variant);
+    padding: 2.5rem 0 1.5rem;
+
+    @include respond-up(md) {
+        padding: 4rem 0 2rem;
+    }
+}
+
+.footer-brand-desc {
+    max-width: 420px;
+}
+
+.social-icon-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--surface-container);
+    color: var(--primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: all 0.2s;
+
+    &:hover,
+    &:focus-visible {
+        background-color: var(--secondary);
+        color: #ffffff;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(26, 56, 38, 0.16);
+    }
+}
